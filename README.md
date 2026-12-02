@@ -7,7 +7,7 @@
 ## Install
 
 ```bash
-/plugin marketplace add <path-or-git-url-of-this-repo>
+/plugin marketplace add https://github.com/ittikornsopawan/lazique-stack.git
 /plugin install lazique-stack@lazique-stack
 ```
 
