@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: support-tickets-root-cause
+expected_outcome: |
+  English analysis that treats "buy a new tool" as a candidate solution, runs a 5 Whys / root-cause chain on the shift handover
+  (marking unproven links as assumed), gives ID'd requirements without priority, observable success criteria without invented
+  confirmed numbers, and asks only a few outcome-changing questions.
