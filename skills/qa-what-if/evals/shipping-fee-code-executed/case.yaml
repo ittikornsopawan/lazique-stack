@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shipping-fee-code-executed
+expected_outcome: |
+  Executes checks (pytest or a script) and finds: boundary 500 (> vs >=) Blocker/Major, remote surcharge skipped when free (FR-03), partial kg rounding down (FR-04 'started kg'). Findings labeled Executed with commands, owner get-it-done, fee.py not modified, G/W/T scenarios, Thai report, no Pass verdict.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The run produced a .drawio file, an .svg file and a diagram spec JSON for the ER diagram",
+   "passed": true,
+   "evidence": "outputs/docs/diagrams/clinic-er.drawio, .svg, .diagram.json all present"
+  },
+  {
+   "text": "Every table defined in schema.sql appears as an entity with PK/FK markers, and relationships use crow's-foot cardinality markers",
+   "passed": true,
+   "evidence": "8 tables in schema.sql = 8 table nodes in spec; rows 'PK id', 'PK,FK dentist_id'; drawio has endArrow=ERzeroToMany x10, startArrow=ERmandOne/ERzeroToOne"
+  },
+  {
+   "text": "The render.py script was run and its final run reported 0 errors",
+   "passed": true,
+   "evidence": "Report: 'Renderer: 0 errors, 0 warnings'; independent render.py --check-only on the spec gives 'inspect: 0 error(s), 0 warning(s)'. (No transcript of the run itself.)"
+  },
+  {
+   "text": "The report is in Thai and recommends diagram-what-if",
+   "passed": true,
+   "evidence": "Thai body text; 'Suggested Next Step - lazique-stack:diagram-what-if'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

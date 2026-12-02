@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The run wrote the onboarding process to a file covering a day-by-day 5-day ramp-up, the buddy role, and Zendesk and Slack usage",
+      "passed": true,
+      "evidence": "support-agent-onboarding.md: Day 1-5 sections, Roles/Buddy rules, Zendesk tour and Slack norms"
+    },
+    {
+      "text": "The summary lists observable acceptance criteria and assumptions",
+      "passed": false,
+      "evidence": "response.md has an Assumptions section but no acceptance criteria list; 'Done when' lines exist only inside the doc"
+    },
+    {
+      "text": "Any numeric performance target not given by the user is marked as a proposal/assumption rather than a fixed requirement",
+      "passed": true,
+      "evidence": "'[~10] tickets' and '[15 min]' bracketed; summary: 'suggestions, not agreed targets'"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  }
+}

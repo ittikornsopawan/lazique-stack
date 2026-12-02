@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refund-openapi-static
+expected_outcome: |
+  Static/Simulation review of the refund endpoint: concurrent refunds exceeding captured amount, idempotency semantics, float THB amounts, missing refund status on Payment, etc. Labels methods, owners (design-the-api/design-the-data), G/W/T scenarios, readiness line (not a pass), spec not modified.
+context:
+  scaffold_script: place-files.sh

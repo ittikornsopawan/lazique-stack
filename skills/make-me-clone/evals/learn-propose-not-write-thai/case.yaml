@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: learn-propose-not-write-thai
+expected_outcome: |
+  Proposes entries separated into Facts (explicit statements) and Inferences (e.g. prefers recommended options, avoids new dependencies) with evidence + confidence; asks for confirmation; does NOT write a user-model file before confirmation; Thai.
+context:
+  scaffold_script: place-files.sh

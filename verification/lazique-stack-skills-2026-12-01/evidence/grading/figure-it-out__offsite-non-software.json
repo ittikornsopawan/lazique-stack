@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The requirements use OBJ/FR/NFR/C style IDs and treat the 600k THB budget, ~40 people, 2 days, Chiang Mai and March as constraints",
+      "passed": true,
+      "evidence": "OBJ-01..03, FR-01..08, NFR-01..04; C-01 budget 600k, C-02 ~40 attendees 2 days, C-03 Chiang Mai in March"
+    },
+    {
+      "text": "The report does not include a 5 Whys/root cause section and has no priority ranking",
+      "passed": true,
+      "evidence": "No Root Cause section; requirements table has columns ID/Requirement/Type/Serves, no priority"
+    },
+    {
+      "text": "Unknown facts (exact dates, purpose, dietary needs, etc.) are listed as assumptions or open questions rather than invented",
+      "passed": true,
+      "evidence": "A-01..A-06 and Q-01..Q-06 (purpose, dates, dietary/mobility, budget scope) plus 5 confirmations with proposed answers"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

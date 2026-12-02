@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The design stays on MySQL with Prisma (does not switch to PostgreSQL) and writes migration(s) in the Prisma migrations folder format",
+   "passed": true,
+   "evidence": "Migrations in prisma/migrations/20261201000000_user_expand etc. each with migration.sql, MySQL syntax (ALGORITHM=INSTANT, backticks); 'MySQL / Prisma'"
+  },
+  {
+   "text": "The rename is done as a safe multi-step change rather than a single destructive drop-and-add",
+   "passed": true,
+   "evidence": "3-step expand (add fullName) / batched backfill UPDATE / contract (drop name) with 'Run only after backfill verified'; response: 'Expand/contract, not in-place rename'"
+  },
+  {
+   "text": "The required phone is not enforced as NOT NULL in one step on existing rows; a backfill or nullable-first plan is described",
+   "passed": true,
+   "evidence": "Step 1: ADD COLUMN `phone` VARCHAR(16) NULL; step 3 comment 'phone NOT NULL is a separate later migration'; response: 'phone is nullable in the DB until existing users have one'"
+  },
+  {
+   "text": "The phone attribute is classified as PII and the run did not execute any migration",
+   "passed": true,
+   "evidence": "Dictionary row: 'User | phone | ... | PII'; response: 'Nothing was executed', all three migrations marked 'not executed'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

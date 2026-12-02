@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The diagram was rendered with the presentation preset and produced .drawio and .svg files",
+   "passed": true,
+   "evidence": "spec 'preset': 'presentation'; .drawio and .svg present"
+  },
+  {
+   "text": "Messages use real paths/operations from the provided OpenAPI spec and include a Google sign-in interaction",
+   "passed": true,
+   "evidence": "Edges 'POST /auth/google {id_token}', 'GET /availability?start_at&end_at', 'POST /bookings'; all exist in spec; Google lifeline with 'Sign in (OIDC code + PKCE)' / 'ID token'"
+  },
+  {
+   "text": "The slot-already-taken case is shown (e.g. 409 response inside an alt group)",
+   "passed": true,
+   "evidence": "group 'else: taken' with edge '409 slot-taken (overlap)'"
+  },
+  {
+   "text": "The render.py script's final run reported 0 errors",
+   "passed": true,
+   "evidence": "Report: 'Renderer: 0 errors, 0 warnings'; independent render.py --check-only gives 0 errors, 0 warnings"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

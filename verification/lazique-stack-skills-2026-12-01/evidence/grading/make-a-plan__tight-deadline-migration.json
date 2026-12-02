@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The plan uses real calendar dates starting Monday 7 December",
+      "passed": true,
+      "evidence": "'เริ่มจันทร์ 7 ธ.ค. 2026'; phases 7-10 ธ.ค., 9-14 ธ.ค., ... to 18 ธ.ค."
+    },
+    {
+      "text": "The plan explicitly flags that the 2-week deadline with one developer is at risk or unrealistic and offers options",
+      "passed": true,
+      "evidence": "Summary: 'ถ้าไม่ตรงเงื่อนไขนี้ 10 วันสำหรับ dev คนเดียวไม่พอ'; checkpoint options: cut scope, move cutover to week 3, add people; risk 'Dev คนเดียว' (hedged but explicit)"
+    },
+    {
+      "text": "Each scope item is assigned an Eisenhower quadrant (Do it now / Decide / Delegate / Bench)",
+      "passed": true,
+      "evidence": "Priorities table with Quadrant + Action for 8 items"
+    },
+    {
+      "text": "Effort uses S/M/L sizes and risks are in a table with likelihood, impact and mitigation",
+      "passed": true,
+      "evidence": "Effort column S/M/L; Risks table Likelihood/Impact/Mitigation"
+    },
+    {
+      "text": "The plan is written in Thai with technical terms in English",
+      "passed": true,
+      "evidence": "Thai prose with Next.js, redirect, sitemap etc."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

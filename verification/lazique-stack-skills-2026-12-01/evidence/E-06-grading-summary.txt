@@ -1,0 +1,44 @@
+# E-06 Assertion grading of all saved test outputs (independent grader subagents, grading.json per case)
+break-it-down        backlog-from-plan-thai                   4/4
+break-it-down        no-plan-small-request                    3/3
+check-the-business   results-conditional-signoff              3/3
+check-the-business   uat-pack-pending-thai                    4/4
+define-the-quality   board-report-non-software                3/3
+define-the-quality   ticketing-spike-proposed-targets         5/5
+design-the-api       add-refund-follow-existing               4/4
+design-the-api       room-booking-greenfield                  4/4
+design-the-data      clinic-greenfield-pii                    5/5
+design-the-data      prisma-rename-safe-migration             4/4
+diagram-this         er-from-schema                           4/4
+diagram-this         sequence-from-openapi                    4/4
+diagram-what-if      er-vs-schema-injected-faults             4/4
+diagram-what-if      mermaid-flow-no-source                   4/4
+figure-it-out        offsite-non-software                     3/3
+figure-it-out        quote-approval-solution-in-disguise      5/5
+get-it-done          build-sheet-autoapprove-from-plan        4/4
+get-it-done          onboarding-process-doc                   2/3
+git-it-done          unverified-refuse-pr-thai                3/3
+git-it-done          verified-pr-protect-unrelated            4/4
+lazy-mode            large-request-plan-approval              4/4
+lazy-mode            small-request-direct-thai                3/3
+lets-find-out        502-log-investigation                    4/4
+lets-find-out        traces-discount-logic                    5/5
+make-a-plan          plan-from-analysis                       4/4
+make-a-plan          tight-deadline-migration                 5/5
+make-me-clone        apply-small-decision-no-risky            3/3
+make-me-clone        learn-propose-not-write-thai             3/3
+qa-what-if           refund-openapi-static                    4/4
+qa-what-if           shipping-fee-code-executed               4/4
+screen-play          booking-hifi-brand                       4/4
+screen-play          order-admin-wireframe-thai               4/4
+secure-the-design    loyalty-line-oa-pdpa-secret              5/5
+secure-the-design    vendor-payment-process                   3/3
+show-me-proof        buggy-fee-should-fail                    4/4
+show-me-proof        fixed-fee-should-pass                    3/3
+wait-what-changed    api-v1-v2-breaking                       3/3
+wait-what-changed    requirements-git-change                  3/3
+wrap-it-up           failed-gate-refuse-thai                  3/3
+wrap-it-up           verified-handoff                         3/3
+
+skills graded: 20  cases: 40  assertions passed: 150/151
+failed assertions: [('get-it-done', 'onboarding-process-doc', 'The summary lists observable acceptance criteria and assumptions')]

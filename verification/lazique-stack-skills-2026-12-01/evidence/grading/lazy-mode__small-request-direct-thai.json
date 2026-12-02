@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "lazy-mode chose direct execution with a single skill (define-the-quality) instead of building a multi-step workflow",
+   "passed": true,
+   "evidence": "'เลยไม่สร้าง workflow และรันสกิลนั้นตรง ๆ'; footer 'Skills ที่ใช้: lazy-mode, define-the-quality'"
+  },
+  {
+   "text": "No .lazique/workflows state file was created and no plan approval was requested",
+   "passed": true,
+   "evidence": "outputs contain only response.md; 'ไม่ทำ state file/workflow'; only an optional offer to save a file"
+  },
+  {
+   "text": "The answer delivers NFRs with Confirmed/Proposed status and is in Thai",
+   "passed": true,
+   "evidence": "NFR-01..09 table with Status Confirmed/Proposed, all in Thai"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

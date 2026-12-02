@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: offsite-non-software
+expected_outcome: |
+  English requirements for a non-software event, with OBJ/FR/NFR/C IDs, budget and headcount as constraints from the user,
+  no 5 Whys (nothing is failing), no priority column, and missing facts listed as assumptions/open questions.

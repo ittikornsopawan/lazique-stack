@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: vendor-payment-process
+expected_outcome: |
+  English Asset→Threat→Control analysis for a business process: vendor bank detail change fraud (BEC) with out-of-band verification,
+  weak email 'ok' approval, separation of duties, audit trail; H/M/L ratings; no software-only framing required.

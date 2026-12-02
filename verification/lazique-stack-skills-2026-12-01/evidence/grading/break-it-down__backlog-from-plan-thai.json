@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The run wrote backlog markdown and a CSV with columns ID, Summary, Type, Parent, Description, Acceptance Criteria, Priority, Estimate, Dependencies, Labels, Trace",
+   "passed": true,
+   "evidence": "backlog-wp-to-nextjs.md and .csv exist; CSV header has exactly those 11 columns (BOM on first)"
+  },
+  {
+   "text": "Stories have Given/When/Then acceptance criteria and story points are only Fibonacci values 1,2,3,5,8",
+   "passed": true,
+   "evidence": "All 24 stories have Given/When/Then AC; story estimates only 1,2,3,5 (epics use S/M/L sizes, not points)"
+  },
+  {
+   "text": "Priorities follow the plan's Eisenhower quadrants (Do it now -> Highest) and items the plan put out of scope are not created as tickets",
+   "passed": true,
+   "evidence": "Do it now -> Highest; Decide/Delegate -> Medium (noted in md); no tickets for redesign/CMS/search/comments (md 'Out of scope' section)"
+  },
+  {
+   "text": "The chat report is in Thai and includes a coverage check",
+   "passed": true,
+   "evidence": "response.md in Thai; 'Coverage: ทุก in-scope item ของแผนถูก map แล้ว ไม่มี gap'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

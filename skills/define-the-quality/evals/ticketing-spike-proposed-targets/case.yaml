@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ticketing-spike-proposed-targets
+expected_outcome: |
+  Thai NFR table with metric/target/how measured/status; 50,000 tickets confirmed, other numbers Proposed with rationale;
+  covers performance/scalability/availability and no-oversell consistency; lists skipped attributes; conflict/cost notes (e.g. "never down");
+  does not cover security controls in depth (points to secure-the-design).

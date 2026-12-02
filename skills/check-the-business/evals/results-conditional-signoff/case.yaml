@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: results-conditional-signoff
+expected_outcome: |
+  Acceptance report status "Accepted with conditions": condition = approval email fixed before 8 Dec go-live (UAT-03 failed); Thai messages as follow-up; finance accepted; records actual results per scenario; does not claim fully Accepted; English.
+context:
+  scaffold_script: place-files.sh

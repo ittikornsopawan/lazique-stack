@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "A theme.css was written that maps the brand tokens (e.g. #0E7C66 primary, 10px radius) onto the --p-* tokens and was passed to build.py",
+   "passed": true,
+   "evidence": "theme.css: '--p-primary:var(--brand-primary)' with --brand-primary:#0E7C66, '--p-radius:var(--brand-radius)' (10px); prototype HTML embeds #0E7C66 via template build (theme content inlined; build.py invocation itself not in transcript)"
+  },
+  {
+   "text": "The flow covers picking a time, seeing free rooms, booking, a success state, and a room-just-taken conflict state",
+   "passed": true,
+   "evidence": "data-screen time, rooms, confirm, conflict, booked; data-state=success; 'Maple was just booked'"
+  },
+  {
+   "text": "scripts/check.py reported 0 errors on the final prototype",
+   "passed": true,
+   "evidence": "Report 'static check 0 errors'; independent check.py: 'check: 0 error(s), 0 warning(s)'"
+  },
+  {
+   "text": "The report says whether a browser self-test was run, and if not, that the prototype was only checked statically",
+   "passed": true,
+   "evidence": "'Not clicked through in a browser (no browser tool); __selftest() not run.'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

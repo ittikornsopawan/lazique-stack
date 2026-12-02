@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: add-refund-follow-existing
+expected_outcome: |
+  Updates the existing payments spec in place following its conventions (/api/v2, {code,message} errors, apiKey, camelCase, amount number THB)
+  instead of imposing defaults; refund rules (partial, not above captured) expressed; recommends qa-what-if.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,30 @@
+# E-09 Real-install trigger test — 2026-12-01 (Executed)
+Setup: plugin installed from local marketplace (user scope); `claude -p` (model claude-opus-5-5) in an empty folder; 137 skills loaded incl. all 20 lazique-stack:* (other installed plugins compete).
+Pass 1 metric (skill-creator run_eval style): first tool used must be Skill lazique-stack:<expected>. Pass 2 (--any, failures only): first Skill call anywhere in the run. 1 run per query (no repeats → noisy).
+
+explicit  pass1 20/20   with pass2 20/20
+natural   pass1 7/20   with pass2 8/20
+negative  pass1 8/8   with pass2 8/8
+
+## Natural-language cases
+expected             pass1 got                              pass2 got                              result
+lets-find-out        Bash                                   answered without tools                 MISS
+figure-it-out        lazique-stack:figure-it-out            -                                      PASS
+make-a-plan          answered without tools                 answered without tools                 MISS
+get-it-done          Bash                                   answered without tools                 MISS
+design-the-api       lazique-stack:design-the-api           -                                      PASS
+design-the-data      database-design:postgresql             database-design:postgresql-table-desig MISS
+define-the-quality   lazique-stack:define-the-quality       -                                      PASS
+secure-the-design    answered without tools                 answered without tools                 MISS
+diagram-this         lazique-stack:diagram-this             -                                      PASS
+diagram-what-if      answered without tools                 answered without tools                 MISS
+screen-play          Artifact                               artifact-design                        MISS
+qa-what-if           lazique-stack:qa-what-if               -                                      PASS
+wait-what-changed    lazique-stack:wait-what-changed        -                                      PASS
+show-me-proof        lazique-stack:show-me-proof            -                                      PASS
+check-the-business   lazique-stack:qa-what-if               anthropic-skills:docs                  MISS
+wrap-it-up           Bash                                   answered without tools                 MISS
+git-it-done          Bash                                   answered without tools                 MISS
+break-it-down        Bash                                   lazique-stack:break-it-down            PASS
+make-me-clone        Write                                  answered without tools                 MISS
+lazy-mode            lazique-stack:get-it-done              lazique-stack:get-it-done              MISS

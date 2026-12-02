@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: er-vs-schema-injected-faults
+expected_outcome: |
+  Finds: procedures table missing, patients→appointments drawn 1:1 instead of 1:N, branches overlapping dentist_branches (render.py check). Verdict Fail, Thai report, does not modify the diagram, recommends diagram-this.
+context:
+  scaffold_script: place-files.sh

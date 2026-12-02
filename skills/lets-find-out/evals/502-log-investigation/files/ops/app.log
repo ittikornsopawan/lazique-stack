@@ -1,0 +1,11 @@
+2026-11-29T23:58:01Z INFO  gunicorn: Booting worker with pid 812
+2026-11-30T09:12:44Z INFO  request GET /api/reports 200 812ms
+2026-11-30T10:02:13Z WARN  worker 812 timeout (30s) on GET /api/reports/export
+2026-11-30T10:02:13Z CRITICAL WORKER TIMEOUT (pid:812)
+2026-11-30T10:02:14Z INFO  gunicorn: Booting worker with pid 913
+2026-11-30T10:05:40Z WARN  worker 913 timeout (30s) on GET /api/reports/export
+2026-11-30T10:05:40Z CRITICAL WORKER TIMEOUT (pid:913)
+2026-11-30T10:05:41Z INFO  gunicorn: Booting worker with pid 977
+2026-11-30T11:20:02Z INFO  request GET /api/orders 200 95ms
+2026-11-30T14:31:09Z WARN  worker 977 timeout (30s) on GET /api/reports/export
+2026-11-30T14:31:09Z CRITICAL WORKER TIMEOUT (pid:977)

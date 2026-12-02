@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The report treats the automatic approval system as a candidate solution and identifies the underlying need",
+      "passed": true,
+      "evidence": "'ระบบอนุมัติอัตโนมัติ คือ solution ที่หัวหน้าเสนอมา ไม่ใช่ตัว problem ... เก็บไว้เป็น candidate solution'; OBJ-01 faster quotes/not losing customers"
+    },
+    {
+      "text": "The report includes a 5 Whys or symptom-to-root-cause chain, marking unproven links as assumed",
+      "passed": true,
+      "evidence": "Why 1-3 chain each marked '(assumed)'; root cause 'ยังไม่ยืนยัน'"
+    },
+    {
+      "text": "Requirements use IDs like FR-01/NFR-01 and the report has no priority/MoSCoW ranking",
+      "passed": true,
+      "evidence": "FR-01..05, NFR-01..02 tables with no priority column"
+    },
+    {
+      "text": "Any numeric target not given by the user is labeled as proposed/assumed or an open question, not as a confirmed requirement",
+      "passed": true,
+      "evidence": "NFR-01 'ตัวเลขยังไม่มี ดู Q-02'; 'same business day' only appears as a confirmation question; no invented numbers as requirements"
+    },
+    {
+      "text": "The report is in Thai with technical terms in English, and asks at most about 5 blocker questions",
+      "passed": true,
+      "evidence": "Thai with Requirements/Constraints etc.; 5 Open Questions, only 3 asked for confirmation"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,428 @@
+openapi: 3.1.0
+info:
+  title: Room Booking API
+  version: 1.0.0
+  description: |
+    Internal meeting-room booking API (~300 employees). Login via company Google Workspace.
+    Times are ISO 8601 UTC in JSON; rooms carry an IANA `timezone` for display. Intervals are half-open [start_at, end_at).
+servers:
+  - url: https://rooms.example.internal/v1   # placeholder host, see Open Questions
+security:
+  - bearerAuth: []
+tags:
+  - name: auth
+  - name: rooms
+  - name: bookings
+paths:
+  /auth/google:
+    post:
+      tags: [auth]
+      operationId: loginWithGoogle
+      summary: Exchange a Google ID token for an API access token
+      description: |
+        Client signs in with Google (OIDC authorization code + PKCE, or Google Identity Services) and posts the resulting ID token.
+        Server verifies signature, `aud` = our client id, `exp`, `email_verified = true`, and `hd` = company domain.
+        First successful login creates the user (just-in-time).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id_token]
+              properties:
+                id_token: { type: string, description: Google-issued OIDC ID token (JWT) }
+            example: { id_token: "eyJhbGciOiJSUzI1NiIs..." }
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+              example:
+                access_token: "rb_at_2f9c..."
+                token_type: Bearer
+                expires_in: 28800
+                user: { id: usr_01J9X, email: somchai@company.com, name: Somchai J., role: member }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: Token valid but not a company account (wrong or missing `hd`) or user disabled
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example:
+                type: https://rooms.example.internal/problems/domain-not-allowed
+                title: Account not allowed
+                status: 403
+                detail: Only company Google accounts can sign in.
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: Revoke the current access token
+      responses:
+        "204": { description: Token revoked (also returned if already revoked) }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: Current user
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /rooms:
+    get:
+      tags: [rooms]
+      operationId: listRooms
+      summary: List active rooms
+      description: Permission `rooms:read` (any signed-in user). Sorted by `building`, `floor`, `name`.
+      parameters:
+        - { name: building, in: query, schema: { type: string } }
+        - { name: floor, in: query, schema: { type: integer } }
+        - { name: min_capacity, in: query, schema: { type: integer, minimum: 1 } }
+        - name: equipment
+          in: query
+          description: Comma-separated; room must have all of them
+          schema: { type: string, examples: ["projector,video_conf"] }
+        - { $ref: "#/components/parameters/Limit" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Page of rooms (empty `data` if none match)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: "#/components/schemas/Page" }
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Room" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /rooms/{room_id}:
+    get:
+      tags: [rooms]
+      operationId: getRoom
+      summary: Get one room
+      parameters:
+        - { $ref: "#/components/parameters/RoomId" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Room" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /availability:
+    get:
+      tags: [rooms]
+      operationId: findAvailableRooms
+      summary: Rooms that are free for the whole requested window
+      description: |
+        Permission `rooms:read`. Returns only active rooms with no confirmed booking overlapping [start_at, end_at).
+        Same time rules as creating a booking (alignment, max duration, not in the past).
+      parameters:
+        - { name: start_at, in: query, required: true, schema: { type: string, format: date-time } }
+        - { name: end_at, in: query, required: true, schema: { type: string, format: date-time } }
+        - { name: building, in: query, schema: { type: string } }
+        - { name: min_capacity, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: equipment, in: query, schema: { type: string } }
+        - { $ref: "#/components/parameters/Limit" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Free rooms (empty `data` means none free). Availability is a snapshot; POST /bookings is the source of truth.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: "#/components/schemas/Page" }
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Room" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /bookings:
+    get:
+      tags: [bookings]
+      operationId: listBookings
+      summary: List bookings (a room's schedule, or my bookings)
+      description: |
+        Permission `bookings:read` (any signed-in user sees organizer name + title of all bookings; internal tool, no private bookings in v1).
+        Default status filter is `confirmed`. Sorted by `start_at` ascending.
+        Range filter: bookings overlapping [from, to). Max range 31 days.
+      parameters:
+        - { name: room_id, in: query, schema: { type: string } }
+        - { name: mine, in: query, description: Only bookings I organize, schema: { type: boolean, default: false } }
+        - { name: from, in: query, schema: { type: string, format: date-time }, description: "Default: now" }
+        - { name: to, in: query, schema: { type: string, format: date-time }, description: "Default: from + 7 days" }
+        - { name: status, in: query, schema: { type: string, enum: [confirmed, cancelled], default: confirmed } }
+        - { $ref: "#/components/parameters/Limit" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: "#/components/schemas/Page" }
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Booking" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    post:
+      tags: [bookings]
+      operationId: createBooking
+      summary: Book a room
+      description: |
+        Permission `bookings:write` (any signed-in user; booking is always for the caller).
+        Rules (all enforced server-side): 15-minute alignment; 15 min <= duration <= 4 h; `start_at` not in the past;
+        `start_at` within 90 days; must not overlap a confirmed booking of the same room (atomic check).
+        Idempotency: same `Idempotency-Key` + same body returns the original 201 response (header `Idempotent-Replayed: true`) for 24 h;
+        same key + different body returns 422 `idempotency-key-reuse`.
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BookingCreate" }
+            example:
+              room_id: room_3a
+              title: Sprint planning
+              start_at: "2026-12-03T02:00:00Z"
+              end_at: "2026-12-03T03:00:00Z"
+      responses:
+        "201":
+          description: Booked
+          headers:
+            Location: { schema: { type: string }, description: "/v1/bookings/{id}" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Booking" }
+              example:
+                id: bkg_01JA2
+                room_id: room_3a
+                title: Sprint planning
+                start_at: "2026-12-03T02:00:00Z"
+                end_at: "2026-12-03T03:00:00Z"
+                status: confirmed
+                organizer: { id: usr_01J9X, name: Somchai J., email: somchai@company.com }
+                created_at: "2026-12-01T08:30:00Z"
+                cancelled_at: null
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: Room not found or inactive
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "409":
+          description: Time slot overlaps an existing booking
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+              example:
+                type: https://rooms.example.internal/problems/slot-taken
+                title: Time slot already booked
+                status: 409
+                detail: Room room_3a is already booked 2026-12-03T02:30Z to 03:30Z.
+                conflicting_booking_id: bkg_01J77
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /bookings/{booking_id}:
+    get:
+      tags: [bookings]
+      operationId: getBooking
+      summary: Get one booking
+      parameters:
+        - { $ref: "#/components/parameters/BookingId" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Booking" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /bookings/{booking_id}/cancel:
+    post:
+      tags: [bookings]
+      operationId: cancelBooking
+      summary: Cancel a booking
+      description: |
+        Permission: organizer (`bookings:write`) or any user with role `admin` (`bookings:admin`).
+        Soft cancel: status becomes `cancelled`, the row is kept for audit and the slot is freed.
+        Naturally idempotent: cancelling an already-cancelled booking returns 200 with the same body.
+        A booking that has already ended cannot be cancelled (409 `booking-ended`); one in progress can (ends it early).
+        Other users' bookings return 403 (the booking is visible to everyone, so 403 rather than 404 leaks nothing).
+      parameters:
+        - { $ref: "#/components/parameters/BookingId" }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Booking" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: Booking already ended
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Access token from POST /auth/google (opaque, 8 h). Send `Authorization&#58; Bearer <token>`.
+  parameters:
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+    Cursor: { name: cursor, in: query, description: Opaque `next_cursor` from the previous page, schema: { type: string } }
+    RoomId: { name: room_id, in: path, required: true, schema: { type: string } }
+    BookingId: { name: booking_id, in: path, required: true, schema: { type: string } }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated UUID, unique per booking attempt
+      schema: { type: string, minLength: 16, maxLength: 64 }
+  schemas:
+    Page:
+      type: object
+      required: [data, next_cursor]
+      properties:
+        data: { type: array, items: {} }
+        next_cursor: { type: [string, "null"], description: null on the last page }
+    User:
+      type: object
+      required: [id, email, name, role]
+      properties:
+        id: { type: string }
+        email: { type: string, format: email }
+        name: { type: string }
+        role: { type: string, enum: [member, admin] }
+    TokenResponse:
+      type: object
+      required: [access_token, token_type, expires_in, user]
+      properties:
+        access_token: { type: string }
+        token_type: { type: string, const: Bearer }
+        expires_in: { type: integer, description: Seconds, examples: [28800] }
+        user: { $ref: "#/components/schemas/User" }
+    Room:
+      type: object
+      required: [id, name, building, floor, capacity, equipment, timezone]
+      properties:
+        id: { type: string, examples: [room_3a] }
+        name: { type: string, examples: ["Sakura 3A"] }
+        building: { type: string }
+        floor: { type: integer }
+        capacity: { type: integer, minimum: 1 }
+        equipment:
+          type: array
+          items: { type: string, enum: [projector, tv_screen, video_conf, whiteboard, phone] }
+        timezone: { type: string, examples: [Asia/Bangkok] }
+    BookingCreate:
+      type: object
+      required: [room_id, title, start_at, end_at]
+      additionalProperties: false
+      properties:
+        room_id: { type: string }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        start_at: { type: string, format: date-time, description: UTC, on a 15-minute boundary }
+        end_at: { type: string, format: date-time, description: UTC, 15-minute boundary, after start_at }
+    Booking:
+      type: object
+      required: [id, room_id, title, start_at, end_at, status, organizer, created_at, cancelled_at]
+      properties:
+        id: { type: string }
+        room_id: { type: string }
+        title: { type: string }
+        start_at: { type: string, format: date-time }
+        end_at: { type: string, format: date-time }
+        status: { type: string, enum: [confirmed, cancelled] }
+        organizer:
+          type: object
+          required: [id, name, email]
+          properties:
+            id: { type: string }
+            name: { type: string }
+            email: { type: string, format: email }
+        created_at: { type: string, format: date-time }
+        cancelled_at: { type: [string, "null"], format: date-time }
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string }
+              message: { type: string }
+      additionalProperties: true
+  responses:
+    Unauthorized:
+      description: Missing, expired or revoked token
+      headers:
+        WWW-Authenticate: { schema: { type: string, examples: ["Bearer"] } }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Forbidden:
+      description: Authenticated but not allowed
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    NotFound:
+      description: Resource does not exist
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    ValidationError:
+      description: Invalid input
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+          example:
+            type: https://rooms.example.internal/problems/validation
+            title: Validation failed
+            status: 422
+            errors:
+              - { field: end_at, message: Duration must be between 15 minutes and 4 hours }
+    TooManyRequests:
+      description: Rate limit exceeded (60 req/min per user; 10 login attempts/min per IP)
+      headers:
+        Retry-After: { schema: { type: integer } }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }

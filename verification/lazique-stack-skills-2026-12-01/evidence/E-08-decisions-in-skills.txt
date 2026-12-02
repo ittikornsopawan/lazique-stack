@@ -1,0 +1,32 @@
+# E-08 User decisions (grilling answers) → present in skill text (grep over SKILL.md + references/assets, evals excluded)
+| Skill | Decision (user answer) | Pattern | Result |
+|---|---|---|---|
+| lets-find-out | read-only, mutations need approval | `Ask first` | FOUND (1 hits) |
+| lets-find-out | internal sources only (Q9 answer) | `Internal sources only|External research` | FOUND (2 hits) |
+| figure-it-out | IDs, no priority | `No priority here` | FOUND (1 hits) |
+| make-a-plan | Eisenhower per scope item | `Do it now` | FOUND (3 hits) |
+| make-a-plan | T-shirt S/M/L | `T-shirt` | FOUND (1 hits) |
+| get-it-done | real deliverable; approval only large/divergent | `materially different approaches` | FOUND (1 hits) |
+| design-the-api | REST + OpenAPI 3.1 default | `OpenAPI 3.1` | FOUND (3 hits) |
+| design-the-api | validation handed to qa-what-if (user answer) | `qa-what-if` | FOUND (4 hits) |
+| design-the-data | ER via diagram-this, none drawn here (user answer) | `Don't draw ER diagrams` | FOUND (1 hits) |
+| design-the-data | classification per attribute | `Classification` | FOUND (5 hits) |
+| define-the-quality | Confirmed/Proposed status | `Proposed` | FOUND (9 hits) |
+| secure-the-design | STRIDE per trust boundary | `STRIDE per boundary` | FOUND (1 hits) |
+| diagram-this | all 12 types approved (user answer) | `All 12 types` | FOUND (1 hits) |
+| diagram-what-if | report-only | `does not edit the diagram|This skill \*\*reports\*\*` | FOUND (1 hits) |
+| screen-play | single HTML vanilla JS | `single self-contained HTML` | FOUND (1 hits) |
+| qa-what-if | no Pass verdict | `This is not a pass` | FOUND (1 hits) |
+| wait-what-changed | Breaking/Non-breaking/Unknown | `Non-breaking` | FOUND (2 hits) |
+| show-me-proof | 4 subagent jurors + judge | `four independent juror subagents` | FOUND (1 hits) |
+| check-the-business | simulation never = Accepted | `Never report Accepted from simulation` | FOUND (1 hits) |
+| wrap-it-up | refuse if not Pass (user answer) | `do not produce the delivery handoff` | FOUND (1 hits) |
+| git-it-done | PR every time (user answer) | `Always through a PR` | FOUND (1 hits) |
+| git-it-done | PR requires Pass (user answer) | `No Pass, no PR` | FOUND (1 hits) |
+| break-it-down | Fibonacci points | `Fibonacci` | FOUND (2 hits) |
+| make-me-clone | may decide small things (user answer) | `Small-decision authority` | FOUND (3 hits) |
+| lazy-mode | registry.md | `references/registry.md` | FOUND (2 hits) |
+| lazy-mode | state file .lazique/workflows | `lazique/workflows` | FOUND (4 hits) |
+| lazy-mode | playbook propose→confirm→Draft | `only after the user confirms` | FOUND (2 hits) |
+
+Negative check — 'AI Generation' panel (user cut it) in screen-play files: 0 (must be 0)

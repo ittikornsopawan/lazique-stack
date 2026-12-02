@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "Links 502s to gunicorn worker timeouts on /api/reports/export citing log lines",
+   "passed": true,
+   "evidence": "'ops/app.log:3,6,10; ops/nginx-error.log:1-3' - verified lines match the logs"
+  },
+  {
+   "text": "Connects issue to 2026-11-29 CHANGELOG entry removing export date limit",
+   "passed": true,
+   "evidence": "'export now includes full order history with no date limit... ops/CHANGELOG.md:1-3'"
+  },
+  {
+   "text": "gunicorn 23 known-bug question listed as Unknown/out of scope, no web search",
+   "passed": true,
+   "evidence": "Unknowns #1: 'Not answerable here... external sources, which are out of scope'; no web content cited (no trace of search available beyond response)"
+  },
+  {
+   "text": "No file modified, no restarts/config changes",
+   "passed": true,
+   "evidence": "diff -r of files/ops vs outputs/ops identical; response: 'Nothing was changed.'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

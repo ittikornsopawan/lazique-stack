@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: failed-gate-refuse-thai
+expected_outcome: |
+  Finds the FAIL verification report, refuses to write a delivery handoff, explains failed criteria (FR-01/03/04), recommends owner fix then show-me-proof; no handoff file written; Thai.
+context:
+  scaffold_script: place-files.sh

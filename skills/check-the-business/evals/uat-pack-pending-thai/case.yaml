@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: uat-pack-pending-thai
+expected_outcome: |
+  Writes uat-<topic>.md + .csv (+ synthetic test data), BACs traced to FR IDs, scenarios per role (sales, manager, deputy) incl. 9.99%/10% boundary and SLA reminder/forward, simulated walkthrough labeled Simulated, status Pending, Thai.
+context:
+  scaffold_script: place-files.sh

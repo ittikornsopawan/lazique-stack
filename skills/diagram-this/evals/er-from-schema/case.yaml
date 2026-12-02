@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: er-from-schema
+expected_outcome: |
+  ER diagram (.drawio + .svg + spec json) covering every table in schema.sql with PK/FK rows and crow's-foot relationships, renderer run with 0 errors, Thai report, recommends diagram-what-if.
+context:
+  scaffold_script: place-files.sh

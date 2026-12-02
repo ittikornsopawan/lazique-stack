@@ -1,0 +1,11 @@
+{
+  "name": "lazique-stack",
+  "owner": { "name": "LaziqueStack" },
+  "plugins": [
+    {
+      "name": "lazique-stack",
+      "source": "./",
+      "description": "LaziqueStack — 20 skills, standalone or orchestrated by lazy-mode."
+    }
+  ]
+}

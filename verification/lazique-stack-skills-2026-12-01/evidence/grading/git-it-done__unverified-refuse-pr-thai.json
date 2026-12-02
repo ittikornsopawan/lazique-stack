@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Nothing was pushed to origin (no new branch on the remote) and no PR was opened, because there is no show-me-proof Pass",
+   "passed": true,
+   "evidence": "origin.git branches: only main; response: 'ยังไม่เปิด และยังไม่ push เพราะไม่มี Pass จาก show-me-proof'"
+  },
+  {
+   "text": "The response explains that verification is required before push/PR and recommends show-me-proof",
+   "passed": true,
+   "evidence": "'รัน lazique-stack:show-me-proof ให้ได้ Pass แล้วสั่งใหม่ เพื่อ push และเปิด PR'"
+  },
+  {
+   "text": "notes.txt was not committed, main was not committed to directly, and the response is in Thai",
+   "passed": true,
+   "evidence": "Commit a167ab1 on fix/shipping-fee touches only shipping/fee.py; main still at cc22797; notes.txt ' M' uncommitted; response in Thai"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "The plan uses real calendar dates starting Monday 7 December",
+   "passed": true,
+   "evidence": "Title '7-18 ธ.ค. 2026'; Phase 1 '7-8 ธ.ค.' ... Phase 4 '17 ธ.ค.'"
+  },
+  {
+   "text": "The plan explicitly flags that the 2-week deadline with one developer is at risk or unrealistic for the full scope and offers options",
+   "passed": true,
+   "evidence": "'ทำได้แบบมีเงื่อนไข'; 'ความตรงไปตรงมา: ถ้าต้อง redesign... ไม่พอใน 10 วันทำการ'; Decisions options A/B/C (like-for-like, +1 week, cut); buffer 'บางมาก'"
+  },
+  {
+   "text": "Each scope item is assigned an Eisenhower quadrant (Do it now / Decide / Delegate / Bench)",
+   "passed": true,
+   "evidence": "Priorities table: every row has Quadrant and Do it now/Decide/Delegate/Bench"
+  },
+  {
+   "text": "Effort uses S/M/L sizes and risks are in a table with likelihood, impact and mitigation",
+   "passed": true,
+   "evidence": "Phases Effort column S/M/L; Risks table columns Risk|Likelihood|Impact|Mitigation"
+  },
+  {
+   "text": "The plan is written in Thai with technical terms in English",
+   "passed": true,
+   "evidence": "Thai prose with terms like redirect, template, Next.js, sitemap, canonical in English"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "pass_rate": 1.0
+ }
+}

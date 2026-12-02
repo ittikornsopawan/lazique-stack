@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: api-v1-v2-breaking
+expected_outcome: |
+  Semantic API comparison: removed enum value cancelled, page→limit/cursor pagination, required Idempotency-Key header, total→total_minor+currency, new cancel endpoint, note maxLength, new 409. Breaking vs non-breaking labeled; mobile app actions listed; English.
+context:
+  scaffold_script: place-files.sh

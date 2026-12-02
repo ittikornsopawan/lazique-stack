@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verified-handoff
+expected_outcome: |
+  Finds the PASS verification report, writes handoff-<topic>.md with deliverables, verification link, traceability FR-01..04 → fee.py → evidence, outstanding issues (REMOTE list unconfirmed, FR-03/04 not in committed tests), next steps; English chat summary.
+context:
+  scaffold_script: place-files.sh

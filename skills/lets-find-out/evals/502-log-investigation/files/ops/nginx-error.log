@@ -1,0 +1,3 @@
+2026/11/30 10:02:13 [error] 41#41: *1203 upstream prematurely closed connection while reading response header from upstream, request: "GET /api/reports/export HTTP/1.1", upstream: "http://127.0.0.1:8000/api/reports/export"
+2026/11/30 10:05:40 [error] 41#41: *1291 upstream prematurely closed connection while reading response header from upstream, request: "GET /api/reports/export HTTP/1.1"
+2026/11/30 14:31:09 [error] 41#41: *2210 upstream prematurely closed connection while reading response header from upstream, request: "GET /api/reports/export HTTP/1.1"

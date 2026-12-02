@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "The attributes used fit a non-software process (e.g. accuracy, timeliness, consistency, completeness) rather than latency or uptime",
+   "passed": true,
+   "evidence": "Attributes: Timeliness, Accuracy, Consistency, Completeness, Review control, Reliability (process); 'Not Covered' lists availability, performance etc. as software qualities"
+  },
+  {
+   "text": "The pack-delivery deadline of 3 business days before the 10th is marked Confirmed, and targets the user did not give (e.g. error rate) are marked Proposed",
+   "passed": true,
+   "evidence": "NFR-01 status: 'Confirmed (3-business-day rule, from you). The 100% on-time target is Proposed'; NFR-04 error target '0 material errors' = 'Proposed'"
+  },
+  {
+   "text": "Each requirement states how it will be measured",
+   "passed": true,
+   "evidence": "Table has 'How measured' column filled for NFR-01 to NFR-11"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

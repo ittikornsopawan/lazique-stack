@@ -1,0 +1,272 @@
+{
+ "title": "Dental clinic appointment system - ER diagram",
+ "type": "er",
+ "preset": "standard",
+ "nodes": [
+  {
+   "id": "dentists",
+   "label": "dentists",
+   "shape": "table",
+   "x": 96,
+   "y": 96,
+   "w": 280,
+   "h": 224,
+   "rows": [
+    "PK id bigint",
+    "UK license_no text",
+    "full_name text",
+    "phone text",
+    "email text",
+    "is_active boolean",
+    "created_at timestamptz",
+    "updated_at timestamptz"
+   ],
+   "role": "default"
+  },
+  {
+   "id": "dentist_branches",
+   "label": "dentist_branches",
+   "shape": "table",
+   "x": 96,
+   "y": 440,
+   "w": 280,
+   "h": 128,
+   "rows": [
+    "PK,FK dentist_id bigint",
+    "PK,FK branch_id bigint",
+    "is_active boolean",
+    "created_at timestamptz"
+   ],
+   "role": "default"
+  },
+  {
+   "id": "branches",
+   "label": "branches",
+   "shape": "table",
+   "x": 96,
+   "y": 496,
+   "w": 280,
+   "h": 248,
+   "rows": [
+    "PK id bigint",
+    "UK code text",
+    "name text",
+    "address text",
+    "phone text",
+    "timezone text",
+    "is_active boolean",
+    "created_at timestamptz",
+    "updated_at timestamptz"
+   ],
+   "role": "default"
+  },
+  {
+   "id": "appointments",
+   "label": "appointments",
+   "shape": "table",
+   "x": 472,
+   "y": 296,
+   "w": 280,
+   "h": 296,
+   "rows": [
+    "PK id bigint",
+    "FK patient_id bigint",
+    "FK dentist_id bigint",
+    "FK branch_id bigint",
+    "starts_at timestamptz",
+    "ends_at timestamptz",
+    "status text",
+    "reason text",
+    "cancelled_at timestamptz",
+    "created_at timestamptz",
+    "updated_at timestamptz"
+   ],
+   "role": "primary"
+  },
+  {
+   "id": "patients",
+   "label": "patients",
+   "shape": "table",
+   "x": 472,
+   "y": 720,
+   "w": 280,
+   "h": 392,
+   "rows": [
+    "PK id bigint",
+    "UK hn text",
+    "full_name text",
+    "date_of_birth date",
+    "sex text",
+    "phone text",
+    "email text",
+    "UK national_id text",
+    "address text",
+    "allergies text",
+    "medical_notes text",
+    "consent_at timestamptz",
+    "deleted_at timestamptz",
+    "created_at timestamptz",
+    "updated_at timestamptz"
+   ],
+   "role": "default"
+  },
+  {
+   "id": "treatment_records",
+   "label": "treatment_records",
+   "shape": "table",
+   "x": 848,
+   "y": 96,
+   "w": 280,
+   "h": 248,
+   "rows": [
+    "PK id bigint",
+    "FK appointment_id bigint",
+    "FK procedure_id bigint",
+    "FK performed_by bigint",
+    "tooth_no text",
+    "diagnosis text",
+    "notes text",
+    "created_at timestamptz",
+    "updated_at timestamptz"
+   ],
+   "role": "default"
+  },
+  {
+   "id": "xray_images",
+   "label": "xray_images",
+   "shape": "table",
+   "x": 848,
+   "y": 720,
+   "w": 280,
+   "h": 320,
+   "rows": [
+    "PK id bigint",
+    "FK patient_id bigint",
+    "FK appointment_id bigint",
+    "FK uploaded_by bigint",
+    "kind text",
+    "taken_at timestamptz",
+    "UK storage_key text",
+    "mime_type text",
+    "size_bytes bigint",
+    "sha256 text",
+    "deleted_at timestamptz",
+    "created_at timestamptz"
+   ],
+   "role": "default"
+  }
+ ],
+ "edges": [
+  {
+   "from": "dentists",
+   "to": "dentist_branches",
+   "start": "one",
+   "end": "zero_many"
+  },
+  {
+   "from": "branches",
+   "to": "dentist_branches",
+   "start": "one",
+   "end": "zero_many"
+  },
+  {
+   "from": "dentist_branches",
+   "to": "appointments",
+   "start": "one",
+   "end": "zero_many",
+   "label": "books"
+  },
+  {
+   "from": "patients",
+   "to": "appointments",
+   "start": "one",
+   "end": "one",
+   "label": "has"
+  },
+  {
+   "from": "appointments",
+   "to": "treatment_records",
+   "start": "one",
+   "end": "zero_many"
+  },
+  {
+   "from": "patients",
+   "to": "xray_images",
+   "start": "one",
+   "end": "zero_many"
+  },
+  {
+   "points": [
+    [
+     752,
+     576
+    ],
+    [
+     800,
+     576
+    ],
+    [
+     800,
+     800
+    ],
+    [
+     848,
+     800
+    ]
+   ],
+   "start": "zero_one",
+   "end": "zero_many",
+   "label": "optional"
+  },
+  {
+   "points": [
+    [
+     236,
+     96
+    ],
+    [
+     236,
+     48
+    ],
+    [
+     988,
+     48
+    ],
+    [
+     988,
+     96
+    ]
+   ],
+   "start": "one",
+   "end": "zero_many",
+   "label": "performed_by"
+  },
+  {
+   "points": [
+    [
+     96,
+     196
+    ],
+    [
+     48,
+     196
+    ],
+    [
+     48,
+     1136
+    ],
+    [
+     988,
+     1136
+    ],
+    [
+     988,
+     1040
+    ]
+   ],
+   "start": "zero_one",
+   "end": "zero_many",
+   "label": "uploaded_by"
+  }
+ ]
+}

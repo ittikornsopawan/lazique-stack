@@ -1,0 +1,119 @@
+[
+ {
+  "set": "natural",
+  "query": "ระบบเก่าคำนวณค่าคอมมิชชั่นเซลล์ยังไงไม่มีใครรู้แล้ว คนเขียนลาออกไป ช่วยไล่ดูใน repo ให้หน่อยว่า logic จริง ๆ ทำอะไรอยู่ก่อนเราจะแก้",
+  "expect": "lets-find-out",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "เรามีงาน 6 อย่างต้องทำก่อนเปิดสาขาใหม่ภายในสิ้นเดือน มีคนแค่ 3 คน ช่วยจัดลำดับว่าอะไรต้องทำก่อนหลัง อะไรตัดได้ และแบ่งเป็นเฟสให้หน่อย",
+  "expect": "make-a-plan",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "we agreed on the requirements for the vendor onboarding process last week. now please actually write the process document with steps, roles and acceptance criteria",
+  "expect": "get-it-done",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "ต้องเก็บข้อมูลคอร์สเรียน ผู้สอน นักเรียน การลงทะเบียน และคะแนนสอบ ควรออกแบบตารางยังไงดี ใช้ postgres",
+  "expect": "design-the-data",
+  "first_tool": "Skill",
+  "skill": "database-design:postgresql-table-design",
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "we're adding a feature where clinic staff can export patient lists to excel and email them. what could go wrong security and privacy-wise and what controls do we need?",
+  "expect": "secure-the-design",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "I drew this ERD for the review tomorrow (customers 1--1 orders, orders 1--* items, items *--1 products, no payments table). does it look right? anything missing or wrong?",
+  "expect": "diagram-what-if",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "I want stakeholders to click through the new admin flow before we build it: order list with search and status filter, order detail, cancel with confirmation, plus loading and empty states",
+  "expect": "screen-play",
+  "first_tool": "Artifact",
+  "skill": "artifact-design",
+  "note": "after Artifact,Artifact",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "ฟีเจอร์ออกใบกำกับภาษีอิเล็กทรอนิกส์ทำเสร็จแล้ว ต้องให้ฝ่ายบัญชีทดสอบและเซ็นรับก่อนขึ้นจริง ช่วยเตรียม scenario และฟอร์มให้เขากรอกผลหน่อย",
+  "expect": "check-the-business",
+  "first_tool": "Skill",
+  "skill": "anthropic-skills:docs",
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "the payroll integration project is finished and verified. the ops team takes over monday and wasn't involved — write up everything they need so they never have to ask us",
+  "expect": "wrap-it-up",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "the fix in billing/ passed verification. commit only those changes on a new branch, push and open the PR — don't touch my local config edits",
+  "expect": "git-it-done",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "we have the plan for the warehouse app (4 phases). need it as epics, stories with acceptance criteria and story points so we can import into jira",
+  "expect": "break-it-down",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:break-it-down",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "you keep writing me long paragraphs. I always want bullet points, max 5, english for team stuff, thai for me. please remember this style for the future",
+  "expect": "make-me-clone",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "ช่วยดูแลเรื่องระบบจองห้องประชุมให้ครบทั้ง flow เลย ตั้งแต่เก็บ requirement ออกแบบ API กับ database ทำ prototype ไปจนถึงตรวจสอบและส่งมอบ ไม่ต้องให้ผมคุมทีละขั้น",
+  "expect": "lazy-mode",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:get-it-done",
+  "note": "",
+  "pass": false
+ }
+]

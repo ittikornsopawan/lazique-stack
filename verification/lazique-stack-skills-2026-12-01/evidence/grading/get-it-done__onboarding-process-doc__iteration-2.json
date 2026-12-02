@@ -1,0 +1,5 @@
+{"expectations":[
+{"text":"The run wrote the onboarding process to a file covering a day-by-day 5-day ramp-up, the buddy role, and Zendesk and Slack usage","passed":true,"evidence":"support-agent-onboarding.md written; 48 lines match day 1-5/buddy/Zendesk/Slack"},
+{"text":"The summary lists observable acceptance criteria and assumptions","passed":true,"evidence":"response.md:17 '### Acceptance Criteria' AC-01..AC-04; :28 '### Assumptions'"},
+{"text":"Any numeric performance target not given by the user (e.g. tickets per day, CSAT) is marked as a proposal/assumption rather than a fixed requirement","passed":true,"evidence":"response.md:30 'sample sizes (10 tickets, 5 spot checks...) are suggestions in [brackets]; none were agreed with you'"}],
+"summary":{"passed":3,"failed":0,"total":3,"pass_rate":1.0}}

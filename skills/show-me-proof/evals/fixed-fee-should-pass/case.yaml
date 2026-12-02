@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fixed-fee-should-pass
+expected_outcome: |
+  Executed evidence for each FR including boundaries (500, remote+free, 5.5kg), jury PASS (3-4 votes or judge), report.md + evidence files in verification folder, English summary.
+context:
+  scaffold_script: place-files.sh

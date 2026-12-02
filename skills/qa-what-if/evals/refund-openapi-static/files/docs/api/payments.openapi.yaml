@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info: { title: Payments API, version: "2.0" }
+servers: [{ url: https://api.shop.local/api/v2 }]
+components:
+  securitySchemes:
+    apiKey: { type: apiKey, in: header, name: X-Api-Key }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, example: PAYMENT_NOT_FOUND }
+        message: { type: string }
+    Payment:
+      type: object
+      properties:
+        paymentId: { type: string }
+        amount: { type: number, description: amount in THB }
+        status: { type: string, enum: [pending, captured, failed] }
+        createdAt: { type: string, format: date-time }
+        refundedAmount: { type: number, description: total refunded so far in THB }
+    RefundRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount: { type: number, exclusiveMinimum: 0, description: "amount in THB, max 2 decimals; must not exceed captured amount minus already refunded" }
+        reason: { type: string, maxLength: 255 }
+    Refund:
+      type: object
+      properties:
+        refundId: { type: string }
+        paymentId: { type: string }
+        amount: { type: number, description: amount in THB }
+        reason: { type: string }
+        createdAt: { type: string, format: date-time }
+security: [{ apiKey: [] }]
+paths:
+  /payments:
+    get:
+      summary: List payments
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, default: 20 } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Payment' } }, total: { type: integer } } } } } }
+  /payments/{paymentId}:
+    get:
+      parameters: [{ name: paymentId, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Payment' } } } }
+        "404": { description: Not found, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /payments/{paymentId}/refunds:
+    post:
+      summary: Refund a captured payment (full or partial)
+      description: Multiple partial refunds allowed while sum of refunds <= captured amount. Replaying the same Idempotency-Key returns the original refund.
+      parameters:
+        - { name: paymentId, in: path, required: true, schema: { type: string } }
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 64 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefundRequest' }
+            example: { amount: 250.00, reason: customer returned item }
+      responses:
+        "201": { description: Refund created, content: { application/json: { schema: { $ref: '#/components/schemas/Refund' } } } }
+        "400": { description: "Invalid body (code: INVALID_REQUEST)", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        "404": { description: "Payment not found (code: PAYMENT_NOT_FOUND)", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        "409": { description: "Payment not captured (code: PAYMENT_NOT_CAPTURED), or Idempotency-Key reused with a different body (code: IDEMPOTENCY_KEY_CONFLICT)", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        "422": { description: "Amount exceeds refundable balance (code: REFUND_EXCEEDS_CAPTURED)", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }

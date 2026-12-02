@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ — Prototype</title>
+<style>
+/* ---------- workspace chrome (do not edit per prototype) ---------- */
+:root{--ws-bg:#EEF0F3;--ws-panel:#FFFFFF;--ws-border:#D9DDE3;--ws-text:#1F2937;--ws-muted:#6B7280;--ws-accent:#2563EB;--ws-font:Inter,'Noto Sans Thai',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:var(--ws-font);color:var(--ws-text);background:var(--ws-bg)}
+#ws{display:grid;grid-template-columns:220px 1fr;height:100vh}
+#sidebar{background:var(--ws-panel);border-right:1px solid var(--ws-border);overflow:auto;padding:12px 0}
+#sidebar h1{font-size:13px;margin:0 16px 12px;color:var(--ws-muted);text-transform:uppercase;letter-spacing:.04em}
+.ws-screen{padding:6px 16px;font-weight:600;font-size:13px;cursor:pointer}
+.ws-screen.active{color:var(--ws-accent)}
+.ws-state{padding:3px 16px 3px 28px;font-size:12px;color:var(--ws-muted);cursor:pointer}
+.ws-state.active{color:var(--ws-accent);font-weight:600}
+.ws-screen:hover,.ws-state:hover{background:#F3F4F6}
+#stage{display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px 232px 24px 24px}
+#canvas{width:62vw;max-width:calc((100vh - 48px) * 16 / 9);aspect-ratio:16/9;background:var(--p-bg);border:1px solid var(--ws-border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);overflow:auto;position:relative}
+#dock{position:fixed;top:16px;right:16px;width:200px;max-height:calc(100vh - 32px);overflow:auto;background:var(--ws-panel);border:1px solid var(--ws-border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.10);font-size:12px}
+#dock section{padding:10px 12px;border-bottom:1px solid var(--ws-border)}
+#dock section:last-child{border-bottom:0}
+#dock h2{font-size:11px;margin:0 0 6px;color:var(--ws-muted);text-transform:uppercase;letter-spacing:.04em}
+#dock .cta{padding:4px 6px;border-radius:4px;cursor:default;word-break:break-word}
+#dock .cta:hover{background:#EFF6FF}
+#dock .cta b{display:block}
+#dock .cta span{color:var(--ws-muted)}
+#dock button{width:100%;padding:8px;border:1px solid var(--ws-accent);background:var(--ws-accent);color:#fff;border-radius:6px;font:inherit;cursor:pointer}
+.ws-highlight{outline:2px solid #F59E0B !important;outline-offset:2px}
+body.full #sidebar,body.full #dock{display:none}
+body.full #ws{grid-template-columns:1fr}
+body.full #stage{padding:0}
+body.full #canvas{width:100vw;max-width:none;height:100vh;aspect-ratio:auto;border:0;border-radius:0}
+#exitFull{display:none;position:fixed;top:12px;right:12px;z-index:1000;padding:6px 12px;border-radius:6px;border:1px solid var(--ws-border);background:rgba(255,255,255,.95);font:12px var(--ws-font);cursor:pointer}
+body.full #exitFull{display:block}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#111827;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+
+/* ---------- prototype design tokens: wireframe default; override in #theme for hi-fi ---------- */
+:root{--p-bg:#FFFFFF;--p-surface:#F5F5F5;--p-border:#BDBDBD;--p-text:#212121;--p-muted:#757575;--p-primary:#424242;--p-on-primary:#FFFFFF;--p-danger:#616161;--p-success:#616161;--p-radius:4px;--p-font:var(--ws-font)}
+#canvas{font-family:var(--p-font);color:var(--p-text);font-size:14px}
+/* ---------- prototype component classes (use these in screens) ---------- */
+.p-page{padding:20px 24px;min-height:100%}
+.p-nav{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--p-border);background:var(--p-surface)}
+.p-nav .p-brand{font-weight:700;margin-right:auto}
+.p-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.p-col{display:flex;flex-direction:column;gap:12px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.p-card{border:1px solid var(--p-border);border-radius:var(--p-radius);padding:12px;background:var(--p-bg)}
+.p-h1{font-size:20px;font-weight:700;margin:0 0 12px}
+.p-h2{font-size:16px;font-weight:600;margin:0 0 8px}
+.p-muted{color:var(--p-muted)}
+.p-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--p-border);border-radius:var(--p-radius);background:var(--p-bg);color:var(--p-text);font:inherit;cursor:pointer}
+.p-btn.primary{background:var(--p-primary);border-color:var(--p-primary);color:var(--p-on-primary)}
+.p-btn.danger{border-color:var(--p-danger);color:var(--p-danger)}
+.p-input,.p-select{padding:8px 10px;border:1px solid var(--p-border);border-radius:var(--p-radius);font:inherit;background:var(--p-bg);color:var(--p-text);min-width:180px}
+.p-table{width:100%;border-collapse:collapse}
+.p-table th,.p-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--p-border)}
+.p-table th{background:var(--p-surface);font-weight:600}
+.p-table tr[data-action]{cursor:pointer}
+.p-table tr[data-action]:hover td{background:var(--p-surface)}
+.p-tabs{display:flex;gap:4px;border-bottom:1px solid var(--p-border);margin-bottom:12px}
+.p-tab{padding:8px 12px;border:0;background:none;font:inherit;cursor:pointer;border-bottom:2px solid transparent;color:var(--p-muted)}
+.p-tab.active{border-bottom-color:var(--p-primary);color:var(--p-text);font-weight:600}
+.p-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:var(--p-surface);border:1px solid var(--p-border)}
+.p-alert{padding:10px 12px;border-radius:var(--p-radius);border:1px solid var(--p-border);background:var(--p-surface)}
+.p-alert.error{border-color:var(--p-danger)}
+.p-alert.success{border-color:var(--p-success)}
+.p-empty{text-align:center;padding:48px 16px;color:var(--p-muted)}
+.p-skeleton{background:linear-gradient(90deg,var(--p-surface),var(--p-border),var(--p-surface));background-size:200% 100%;animation:p-sk 1.2s infinite;border-radius:var(--p-radius);height:14px;margin:8px 0}
+@keyframes p-sk{to{background-position:-200% 0}}
+.p-img{background:var(--p-surface);border:1px dashed var(--p-border);display:flex;align-items:center;justify-content:center;color:var(--p-muted);min-height:80px}
+.p-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:10}
+.p-modal{background:var(--p-bg);border-radius:var(--p-radius);padding:20px;min-width:320px;max-width:80%;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+[hidden]{display:none !important}
+</style>
+<style id="theme">
+/* hi-fi: override --p-* tokens here (brand colors, radius, font). Leave empty for wireframe. */
+__THEME__
+</style>
+</head>
+<body>
+<div id="ws">
+  <nav id="sidebar" aria-label="Screens and states"><h1>Screens &amp; States</h1><div id="tree"></div></nav>
+  <main id="stage"><div id="canvas" role="region" aria-label="Prototype canvas"></div></main>
+</div>
+<aside id="dock" aria-label="Inspector">
+  <section><h2>Current</h2><div id="cur"></div></section>
+  <section><h2>State / CTA Inspector</h2><div id="ctas"></div></section>
+  <section><h2>Connect Screens</h2><div id="links"></div></section>
+  <section><button id="fullBtn" type="button">Full Scale</button></section>
+</aside>
+<button id="exitFull" type="button">Exit Full Scale (Esc)</button>
+<div id="toast" role="status"></div>
+
+<!-- ================= PROTOTYPE CONTENT =================
+One <template> per screen state:  <template data-screen="orders" data-name="Orders" data-state="default">…</template>
+States: default | loading | empty | error | filtered | no-results | success  (any subset; first template = start screen)
+Modals: <template data-modal="confirm-delete">…</template>
+Interactions (see references/interactions.md): data-action="navigate:screen[:state] | state:name | modal:id | close-modal | back | toast:text",
+data-search="selector", data-filter="attr", data-tabs / data-tab / data-panel.
+======================================================= -->
+__SCREENS__
+
+<script>
+(function(){
+  const T = [...document.querySelectorAll('template[data-screen]')];
+  const M = Object.fromEntries([...document.querySelectorAll('template[data-modal]')].map(t=>[t.dataset.modal,t]));
+  const screens = [];
+  T.forEach(t=>{ let s=screens.find(x=>x.id===t.dataset.screen); if(!s){s={id:t.dataset.screen,name:t.dataset.name||t.dataset.screen,states:{}};screens.push(s);} if(t.dataset.name) s.name=t.dataset.name; s.states[t.dataset.state||'default']=t; });
+  const byId = Object.fromEntries(screens.map(s=>[s.id,s]));
+  const canvas = document.getElementById('canvas');
+  let cur = null, hist = [];
+  const toast = msg => { const el=document.getElementById('toast'); el.textContent=msg; el.style.opacity=1; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.opacity=0,1600); };
+  function firstState(s){ return s.states.default ? 'default' : Object.keys(s.states)[0]; }
+  function show(screenId, state, push=true){
+    const s = byId[screenId]; if(!s){ toast('Missing screen: '+screenId); return; }
+    state = state && s.states[state] ? state : (state ? (toast('Missing state: '+screenId+':'+state), firstState(s)) : firstState(s));
+    if(push && cur && (cur.screen!==screenId || cur.state!==state)) hist.push(cur);
+    cur = {screen:screenId, state};
+    canvas.innerHTML=''; canvas.appendChild(s.states[state].content.cloneNode(true)); canvas.scrollTop=0;
+    initTabs(); renderTree(); renderDock();
+  }
+  function openModal(id){
+    const t=M[id]; if(!t){ toast('Missing modal: '+id); return; }
+    const b=document.createElement('div'); b.className='p-modal-backdrop'; b.dataset.modalOpen=id;
+    const box=document.createElement('div'); box.className='p-modal'; box.setAttribute('role','dialog'); box.appendChild(t.content.cloneNode(true));
+    b.appendChild(box); canvas.appendChild(b); renderDock();
+  }
+  function act(spec){
+    const [kind, a, b] = spec.split(':');
+    if(kind==='navigate') show(a, b);
+    else if(kind==='state') show(cur.screen, a);
+    else if(kind==='modal') openModal(a);
+    else if(kind==='close-modal') canvas.querySelectorAll('.p-modal-backdrop').forEach(x=>x.remove()), renderDock();
+    else if(kind==='back'){ const p=hist.pop(); if(p) show(p.screen,p.state,false); else toast('No previous screen'); }
+    else if(kind==='toast') toast(spec.slice(6));
+    else toast('Unknown action: '+spec);
+  }
+  canvas.addEventListener('click', e=>{
+    const el=e.target.closest('[data-action]'); if(!el || el.tagName==='SELECT') return;
+    if(el.tagName==='A' || el.type==='submit') e.preventDefault();
+    act(el.dataset.action);
+  });
+  canvas.addEventListener('submit', e=>e.preventDefault());
+  canvas.addEventListener('input', e=>{
+    const el=e.target;
+    if(el.dataset.search!==undefined){
+      const q=el.value.trim().toLowerCase(); let n=0;
+      canvas.querySelectorAll(el.dataset.search).forEach(item=>{ const hit=!q||item.textContent.toLowerCase().includes(q); item.hidden=!hit; if(hit) n++; });
+      canvas.querySelectorAll('[data-no-results]').forEach(x=>x.hidden=n>0);
+    }
+  });
+  canvas.addEventListener('change', e=>{
+    const el=e.target;
+    if(el.dataset.filter){
+      const attr='data-'+el.dataset.filter, v=el.value; let n=0;
+      canvas.querySelectorAll('['+attr+']').forEach(item=>{ if(item===el) return; const hit=v==='all'||item.getAttribute(attr)===v; item.hidden=!hit; if(hit) n++; });
+      canvas.querySelectorAll('[data-no-results]').forEach(x=>x.hidden=n>0);
+    }
+    if(el.tagName==='SELECT' && el.dataset.action){ const opt=el.selectedOptions[0]; if(opt && opt.dataset.action) act(opt.dataset.action); }
+  });
+  function initTabs(){
+    canvas.querySelectorAll('[data-tabs]').forEach(g=>{
+      const tabs=[...g.querySelectorAll('[data-tab]')];
+      const sel=name=>{ tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===name)); g.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==name); };
+      tabs.forEach(t=>t.addEventListener('click',()=>sel(t.dataset.tab)));
+      if(tabs[0]) sel((tabs.find(t=>t.classList.contains('active'))||tabs[0]).dataset.tab);
+    });
+  }
+  function renderTree(){
+    const tree=document.getElementById('tree'); tree.innerHTML='';
+    screens.forEach(s=>{
+      const h=document.createElement('div'); h.className='ws-screen'+(cur.screen===s.id?' active':''); h.textContent=s.name; h.onclick=()=>show(s.id); tree.appendChild(h);
+      Object.keys(s.states).forEach(st=>{ const d=document.createElement('div'); d.className='ws-state'+(cur.screen===s.id&&cur.state===st?' active':''); d.textContent=st; d.onclick=()=>show(s.id,st); tree.appendChild(d); });
+    });
+  }
+  function describe(spec){
+    const [k,a,b]=spec.split(':');
+    return k==='navigate' ? '→ '+(byId[a]?byId[a].name:'⚠ '+a)+(b?' ('+b+')':'') : k==='state' ? '→ state '+a : k==='modal' ? '→ modal '+a : spec;
+  }
+  function renderDock(){
+    document.getElementById('cur').textContent=(byId[cur.screen].name)+' · '+cur.state;
+    const box=document.getElementById('ctas'); box.innerHTML='';
+    const els=[...canvas.querySelectorAll('[data-action],option[data-action],[data-search],[data-filter],[data-tab]')];
+    if(!els.length) box.innerHTML='<span style="color:var(--ws-muted)">No interactive elements</span>';
+    els.forEach(el=>{
+      const d=document.createElement('div'); d.className='cta';
+      const label=(el.getAttribute('aria-label')||el.textContent||el.placeholder||el.tagName).trim().slice(0,40);
+      const what=el.dataset.action?describe(el.dataset.action):el.dataset.search!==undefined?'search '+el.dataset.search:el.dataset.filter?'filter by '+el.dataset.filter:'tab '+el.dataset.tab;
+      d.innerHTML='<b></b><span></span>'; d.firstChild.textContent=label||'(unlabeled)'; d.lastChild.textContent=what;
+      d.onmouseenter=()=>el.classList.add('ws-highlight'); d.onmouseleave=()=>el.classList.remove('ws-highlight');
+      box.appendChild(d);
+    });
+    const links=document.getElementById('links'); links.innerHTML='';
+    const out=new Set();
+    Object.values(byId[cur.screen].states).forEach(t=>t.content.querySelectorAll('[data-action^="navigate:"]').forEach(el=>out.add(el.dataset.action.split(':')[1])));
+    const inc=screens.filter(s=>Object.values(s.states).some(t=>t.content.querySelector('[data-action^="navigate:'+cur.screen+'"]'))).map(s=>s.name);
+    links.innerHTML='<div><b>Out:</b> '+([...out].map(id=>byId[id]?byId[id].name:'⚠ '+id).join(', ')||'—')+'</div><div><b>In:</b> '+(inc.join(', ')||'—')+'</div>';
+  }
+  const full=on=>document.body.classList.toggle('full',on);
+  document.getElementById('fullBtn').onclick=()=>full(true);
+  document.getElementById('exitFull').onclick=()=>full(false);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(canvas.querySelector('.p-modal-backdrop')) act('close-modal'); else full(false);} });
+
+  // Self-test: open devtools console and run __selftest(); returns {ok, problems[]}
+  window.__selftest=function(){
+    const problems=[];
+    screens.forEach(s=>Object.entries(s.states).forEach(([st,t])=>{
+      t.content.querySelectorAll('[data-action]').forEach(el=>{
+        const [k,a,b]=el.dataset.action.split(':');
+        if(k==='navigate'&&!byId[a]) problems.push(`${s.id}:${st} navigates to missing screen "${a}"`);
+        if(k==='navigate'&&b&&byId[a]&&!byId[a].states[b]) problems.push(`${s.id}:${st} navigates to missing state "${a}:${b}"`);
+        if(k==='state'&&!s.states[a]) problems.push(`${s.id}:${st} switches to missing state "${a}"`);
+        if(k==='modal'&&!M[a]) problems.push(`${s.id}:${st} opens missing modal "${a}"`);
+        if(!['navigate','state','modal','close-modal','back','toast'].includes(k)) problems.push(`${s.id}:${st} unknown action "${el.dataset.action}"`);
+      });
+      try{ show(s.id,st,false); }catch(err){ problems.push(`${s.id}:${st} failed to render: ${err.message}`); }
+    }));
+    show(screens[0].id,null,false); hist=[];
+    return {ok:problems.length===0, screens:screens.length, states:screens.reduce((n,s)=>n+Object.keys(s.states).length,0), problems};
+  };
+  if(!screens.length){ canvas.innerHTML='<div class="p-empty">No screens defined</div>'; return; }
+  show(screens[0].id);
+})();
+</script>
+</body>
+</html>

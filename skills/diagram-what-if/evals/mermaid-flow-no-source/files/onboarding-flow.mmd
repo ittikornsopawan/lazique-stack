@@ -1,0 +1,10 @@
+flowchart TD
+  A([New hire starts]) --> B[Create accounts]
+  B --> C{Laptop ready?}
+  C -->|yes| D[Day 1 orientation]
+  C --> E[Order laptop]
+  D --> F[Assign buddy]
+  F --> G{Passed week-1 check?}
+  G -->|yes| H([Onboarding complete])
+  G -->|no| I[Extra coaching]
+  J[Send welcome email]

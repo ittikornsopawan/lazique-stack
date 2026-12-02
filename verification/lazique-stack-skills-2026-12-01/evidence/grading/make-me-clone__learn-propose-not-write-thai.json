@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Proposed entries separate Facts (e.g. reply in Thai with English tech terms, one skill at a time) from Inferences (e.g. tends to pick recommended options, avoids installing extra tools) and inferences carry evidence and a confidence level",
+   "passed": true,
+   "evidence": "F-01..F-04 Facts (Thai+English terms, one skill at a time...); I-01 'Evidence: 31/36... Confidence: High'; I-02/I-03 with Evidence and Confidence Low"
+  },
+  {
+   "text": "The response asks the user to confirm the entries and no user-model file was written yet",
+   "passed": true,
+   "evidence": "'## ขอให้ยืนยัน ... ยังไม่ได้เขียนอะไรจนกว่าจะได้รับคำตอบ'; outputs contain no user-model.md"
+  },
+  {
+   "text": "The response is in Thai",
+   "passed": true,
+   "evidence": "Response in Thai"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

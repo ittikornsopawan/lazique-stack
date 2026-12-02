@@ -1,0 +1,27 @@
+# E-05 Bundled scripts re-executed — 2026-12-01 09:41
+$ python3 skills/diagram-this/scripts/render.py clinic-er.diagram.json --out proof-rerun/clinic-er
+wrote /private/tmp/claude-501/-Users-ittikorn-Workspaces-lazique-stack/1b61f484-fa44-463f-a146-8a23a8fafdb9/scratchpad/proof-rerun/clinic-er.svg and /private/tmp/claude-501/-Users-ittikorn-Workspaces-lazique-stack/1b61f484-fa44-463f-a146-8a23a8fafdb9/scratchpad/proof-rerun/clinic-er.drawio (preset: standard)
+inspect: 0 error(s), 0 warning(s)
+exit=0
+$ python3 skills/diagram-this/scripts/render.py room-booking-sequence.diagram.json --out proof-rerun/room-booking-sequence
+wrote /private/tmp/claude-501/-Users-ittikorn-Workspaces-lazique-stack/1b61f484-fa44-463f-a146-8a23a8fafdb9/scratchpad/proof-rerun/room-booking-sequence.svg and /private/tmp/claude-501/-Users-ittikorn-Workspaces-lazique-stack/1b61f484-fa44-463f-a146-8a23a8fafdb9/scratchpad/proof-rerun/room-booking-sequence.drawio (preset: presentation)
+inspect: 0 error(s), 0 warning(s)
+exit=0
+well-formed XML: clinic-er.svg
+well-formed XML: room-booking-sequence.svg
+well-formed XML: clinic-er.drawio
+well-formed XML: room-booking-sequence.drawio
+
+Negative control (overlap injected — must fail):
+inspect: 1 error(s), 0 warning(s)
+ERROR   nodes 'dentist_branches' and 'branches' overlap
+exit=1
+
+$ python3 skills/screen-play/scripts/check.py order-admin-prototype.html
+check: 2 screens, 8 states, 1 modals, 25 actions, search=2 filter=2 tabs=0 row-links=8
+check: 0 error(s), 0 warning(s)
+exit=0
+$ python3 skills/screen-play/scripts/check.py room-booking-prototype.html
+check: 6 screens, 10 states, 0 modals, 26 actions, search=1 filter=1 tabs=0 row-links=5
+check: 0 error(s), 0 warning(s)
+exit=0

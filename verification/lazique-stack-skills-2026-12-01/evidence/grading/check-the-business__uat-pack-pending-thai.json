@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "UAT md and CSV with Actual result, Result, Tester, Date, Comments columns",
+   "passed": true,
+   "evidence": "uat/uat-quote-approval.md and uat-quote-approval.csv; header includes Actual result, Result (Pass/Fail/Blocked), Tester, Date, Comments."
+  },
+  {
+   "text": "Scenarios cover sales rep, manager, deputy incl. 10% boundary and 2h reminder/4h forward",
+   "passed": true,
+   "evidence": "UAT-02 9.99%, UAT-03 10%; UAT-07 2h reminder (manager), UAT-08 4h forward (deputy); roles listed."
+  },
+  {
+   "text": "Synthetic test data planned/provided, no real customer data",
+   "passed": true,
+   "evidence": "uat-quote-approval-testdata.csv with 'ลูกค้าสมมติ A..N'; md says never use real customer data."
+  },
+  {
+   "text": "Simulated walkthrough labeled Simulated, status Pending, Thai",
+   "passed": true,
+   "evidence": "Heading 'Simulated Walkthrough (Simulated: ...)'; 'สถานะ: Pending'; Thai throughout."
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

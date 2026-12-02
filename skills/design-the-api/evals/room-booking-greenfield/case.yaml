@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: room-booking-greenfield
+expected_outcome: |
+  Writes an OpenAPI 3.1 yaml and a design md, Thai chat summary with endpoint table; uses default conventions recorded as decisions
+  (problem+json, cursor pagination, /v1, Idempotency-Key on booking); handles double booking (409); recommends qa-what-if.

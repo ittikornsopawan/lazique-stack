@@ -1,0 +1,6 @@
+/* Acme brand tokens */
+:root{
+  --brand-primary:#0E7C66; --brand-primary-contrast:#FFFFFF;
+  --brand-surface:#F4F7F6; --brand-border:#CBD5D1; --brand-text:#14211D; --brand-muted:#5B6B66;
+  --brand-error:#C2410C; --brand-success:#15803D; --brand-radius:10px; --brand-font:'IBM Plex Sans', sans-serif;
+}

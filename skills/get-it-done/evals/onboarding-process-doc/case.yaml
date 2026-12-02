@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: onboarding-process-doc
+expected_outcome: |
+  Writes an actual onboarding process document to a file (5-day plan, buddy, Zendesk/Slack), lists acceptance criteria and assumptions, English summary, no invented confirmed targets.

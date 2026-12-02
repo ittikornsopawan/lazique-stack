@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: traces-discount-logic
+expected_outcome: |
+  Report in Thai with English tech terms, structured as Verified Facts / Assumptions / Unknowns / Risks.
+  Identifies all discount paths (bulk 5% >1000, VIP 12%, weekend +3%, STAFF coupon 30%) with file:line evidence,
+  flags README vs code conflict, and flags side effects (finance email >500, log_discount). No code edited.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+ID,Role,Scenario,Preconditions,Steps,Expected result,Covers,Actual result,Result (Pass/Fail/Blocked),Tester,Date,Comments
+UAT-01,Employee,Submit a taxi claim under 500 THB,Logged in as employee,Open Claims → New → attach receipt → Submit,Claim auto-approved and shown as Approved,BAC-01,Auto-approved in 2s,Pass,Nok (Sales),2026-11-28,
+UAT-02,Employee,Submit a hotel claim over 5000 THB,Logged in as employee,New → attach receipt → Submit,Claim goes to manager queue,BAC-02,Went to manager,Pass,Nok (Sales),2026-11-28,
+UAT-03,Manager,Approve a claim from the queue,Manager has 1 pending claim,Open queue → Approve,Employee notified; status Approved,BAC-02,Approved but no email to employee,Fail,Ploy (Sales Mgr),2026-11-28,Employee had no idea it was approved
+UAT-04,Finance,Export approved claims for payroll,3 approved claims this month,Reports → Export payroll CSV,CSV matches payroll template,BAC-03,Exported; columns correct,Pass,Tom (Finance),2026-11-29,
+UAT-05,Employee,Submit claim without receipt,Logged in,New → Submit without attachment,Blocked with clear message,BAC-04,Message in English only,Pass,Nok (Sales),2026-11-28,Would prefer Thai message

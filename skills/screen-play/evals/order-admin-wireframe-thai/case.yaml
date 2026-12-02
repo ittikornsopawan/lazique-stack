@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: order-admin-wireframe-thai
+expected_outcome: |
+  Single HTML prototype built from the template, wireframe styling, Thai mock data, list with search + status filter + no-results, loading/empty/error states, detail screen, cancel modal, check.py 0 errors, Thai report.

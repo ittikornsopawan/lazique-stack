@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Report lists removed 'cancelled' enum, page->limit/cursor, required Idempotency-Key, total->total_minor+currency, each labeled Breaking",
+   "passed": true,
+   "evidence": "C-05, C-06, C-03, C-01 all rows marked **Breaking** (cancelled enum dropped; page removed; required header; total_minor)."
+  },
+  {
+   "text": "New cancel endpoint and new 409 listed as added/non-breaking, unchanged areas mentioned",
+   "passed": true,
+   "evidence": "C-08 POST cancel 'Added ... Non-breaking'; C-04 409 'Added', 'non-breaking' unless client treats unknown 4xx as failure; '### Unchanged' section present."
+  },
+  {
+   "text": "Each change has H/M/L impact and concrete mobile actions listed",
+   "passed": true,
+   "evidence": "Impact column e.g. 'API: H'; 'Breaking Changes & Required Actions' lists mobile steps (UUID Idempotency-Key, cursor/limit, 200-char cap)."
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

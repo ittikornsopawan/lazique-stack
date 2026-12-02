@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The review identifies the risk that concurrent refund requests could together exceed the captured amount",
+   "passed": true,
+   "evidence": "QA-01 Blocker Race condition: 'Two refunds with different Idempotency-Keys can both pass the check and over-refund (e.g. 2 x 600 on a 1000 payment)'"
+  },
+  {
+   "text": "Each finding is labeled with a method (Simulation/Static/Executed) and an owner skill",
+   "passed": true,
+   "evidence": "Table has Method and Owner columns for QA-01..QA-14 (e.g. Simulation/design-the-data, Static/design-the-api)"
+  },
+  {
+   "text": "Given/When/Then test scenarios are provided and the report gives a readiness statement rather than a Pass verdict",
+   "passed": true,
+   "evidence": "TS-01..TS-09 in Given/When/Then form; heading 'Not ready for verification'"
+  },
+  {
+   "text": "payments.openapi.yaml was not modified",
+   "passed": true,
+   "evidence": "diff against fixture: identical"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

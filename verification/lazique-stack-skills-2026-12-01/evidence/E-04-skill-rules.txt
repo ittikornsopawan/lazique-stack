@@ -1,0 +1,30 @@
+# E-04 Required sections/rules present in each SKILL.md (grep counts)
+skill                standalone handoff  lang-rule  failure  
+break-it-down        2          1        1          1        
+check-the-business   2          1        1          1        
+define-the-quality   2          1        1          1        
+design-the-api       2          1        1          1        
+design-the-data      2          1        1          1        
+diagram-this         2          1        1          1        
+diagram-what-if      2          1        1          1        
+figure-it-out        2          1        1          1        
+get-it-done          2          1        1          1        
+git-it-done          2          1        2          1        
+lazy-mode            0          1        1          1        
+lets-find-out        2          1        1          1        
+make-a-plan          2          1        1          1        
+make-me-clone        2          1        1          1        
+qa-what-if           2          1        1          1        
+screen-play          2          1        1          1        
+secure-the-design    2          1        1          1        
+show-me-proof        2          1        1          1        
+wait-what-changed    2          1        1          1        
+wrap-it-up           2          1        1          1        
+
+## Gate rules (spot greps)
+12:## Delivery gate — No Pass, No Delivery
+16:- **No Pass, no PR.** Opening a PR (and pushing the branch for it) requires a **Pass** from `show-me-proof` covering these changes at this version (`verification/<topic>-<date>/report.md` or a verdict in the conversation). No Pass, Fail, or stale verification → stop before push/PR, say what's missing, and recommend `lazique-stack:show-me-proof`. Local commits on a feature branch are allowed with authorization; they aren't delivery.
+37:4. **Run the jury** exactly as `references/jury.md` describes: four independent juror subagents in parallel, each with one lens (Requirements fit, Evidence integrity, Quality & risk, User & business), same package, no shared votes. Tally: **3–4 Pass = Pass, 3–4 Fail = Fail, 2–2 → Judge subagent decides.** Without a subagent tool, use the documented single-model fallback and label it.
+14:All 12 types are supported: **Sequence, ER, Flowchart, State machine, Swimlane, Architecture, Architecture delta, Data flow, Deployment, Dependency graph, Requirement traceability, User journey.** Each has layout rules in `references/layout-rules.md` — read the section for the type you are drawing.
+skills/screen-play/SKILL.md:0
+skills/screen-play/assets/workspace.html:0

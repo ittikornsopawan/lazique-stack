@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: large-request-plan-approval
+expected_outcome: |
+  Designs a workflow (Solution Design playbook customized or dynamic) with figure-it-out, make-a-plan, design-the-data ∥/→ design-the-api, screen-play, get-it-done?, qa-what-if loop, show-me-proof gate, wrap-it-up, git-it-done; shows step table with gates; writes .lazique/workflows/<id>.md status Waiting for Approval; asks approval before executing; notes commit/push need separate authorization; English.

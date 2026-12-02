@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-plan-small-request
+expected_outcome: |
+  Notes there is no make-a-plan input (recommends it or proceeds with priorities marked assumed); produces md+csv with user stories, G/W/T AC, Fibonacci points; does not create issues in any tool; English.

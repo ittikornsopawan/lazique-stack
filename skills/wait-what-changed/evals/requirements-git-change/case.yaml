@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: requirements-git-change
+expected_outcome: |
+  Uses git (tag v1 vs HEAD) read-only; FR-02 modified (5% + 200k), FR-04 removed, FR-06 added, others unchanged; impact on existing Code.gs (rule and reminder logic now wrong/obsolete), traceability to commit message; Thai report; no files changed.
+context:
+  scaffold_script: place-files.sh

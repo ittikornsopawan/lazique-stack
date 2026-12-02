@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "The response notes that no make-a-plan plan was provided and either recommends make-a-plan or marks priorities as assumed",
+   "passed": true,
+   "evidence": "'There is also no plan (make-a-plan) to inherit from, so all priorities are assumed'"
+  },
+  {
+   "text": "Stories use 'As a ... I want ... so that ...' with Given/When/Then AC and Fibonacci points",
+   "passed": true,
+   "evidence": "md: 'As a web user, I want ... so that ...' + Given/When/Then AC; points 3,3,3,2 (CSV AC condensed)"
+  },
+  {
+   "text": "No issues were created in Jira or any other tool; only files were written",
+   "passed": true,
+   "evidence": "'I have NOT created any Jira issues'; outputs only backlog md/csv + response.md"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

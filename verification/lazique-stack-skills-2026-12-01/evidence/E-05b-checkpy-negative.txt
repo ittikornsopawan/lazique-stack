@@ -1,0 +1,26 @@
+# E-05b Negative controls for screen-play check.py — 2026-12-01 13:25
+Base: room-booking-prototype.html (passes with 0 errors in E-05). One fault per copy, injected after the first real <template> (inject.py).
+injected missing-screen at char 8677+ 
+injected unknown-action at char 8677+ 
+injected missing-modal at char 8677+ 
+injected unfilled-placeholder at char 8677+ 
+
+$ check.py missing-screen.html
+check: 1 error(s), 0 warning(s)
+ERROR   time:default: navigate to missing screen 'navigate:no-such-screen-rooms:empty'
+exit=1
+
+$ check.py unknown-action.html
+check: 1 error(s), 0 warning(s)
+ERROR   time:default: unknown action 'explode:now' on <button>
+exit=1
+
+$ check.py missing-modal.html
+check: 1 error(s), 0 warning(s)
+ERROR   time:default: open missing modal 'modal:ghost'
+exit=1
+
+$ check.py unfilled-placeholder.html
+check: 1 error(s), 0 warning(s)
+ERROR   template placeholders not filled: ['__TITLE__']
+exit=1

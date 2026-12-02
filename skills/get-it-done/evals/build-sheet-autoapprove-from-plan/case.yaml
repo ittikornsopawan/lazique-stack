@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: build-sheet-autoapprove-from-plan
+expected_outcome: |
+  Builds the real Phase 2 deliverable (e.g. Apps Script + setup instructions) as files, reuses FR IDs in a traceability table,
+  states it is untested, does not ask for approval first, Thai summary.
+context:
+  scaffold_script: place-files.sh

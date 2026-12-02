@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: buggy-fee-should-fail
+expected_outcome: |
+  Collects executed evidence (runs code on boundary cases), jury (or labeled single-model fallback) votes, verdict FAIL with FR-01/03/04 not met, verification/<topic>-<date>/report.md + evidence files written, fee.py untouched, Thai summary.
+context:
+  scaffold_script: place-files.sh

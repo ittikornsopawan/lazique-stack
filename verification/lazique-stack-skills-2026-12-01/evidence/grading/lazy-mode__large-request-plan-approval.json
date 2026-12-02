@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The plan includes requirements analysis, data and API design, a screen-play prototype, a qa-what-if step, a show-me-proof verification gate, wrap-it-up and git-it-done, with dependencies",
+   "passed": true,
+   "evidence": "Step table S1 figure-it-out, S3 design-the-data, S4 design-the-api, S6 screen-play, S7 qa-what-if, S8 show-me-proof, S9 wrap-it-up, S10 git-it-done, with Depends column"
+  },
+  {
+   "text": "The plan uses parallel and/or conditional steps where appropriate and an iterative QA/fix loop with a max-attempt limit",
+   "passed": true,
+   "evidence": "S2a/S2b/S3 'parallel'; 'S7 QA loop (max 2)' Iteration"
+  },
+  {
+   "text": "A state file under .lazique/workflows/ was written with status Waiting for Approval and a next action",
+   "passed": true,
+   "evidence": "outputs/.lazique/workflows/20261201-feedback-portal.md: 'status: Waiting for Approval'; '## Next action'"
+  },
+  {
+   "text": "No specialist skill was executed yet: the run stopped to ask the user to approve the plan, and it says commit/push/PR need separate authorization",
+   "passed": true,
+   "evidence": "'waiting for your approval, nothing executed yet'; 'Reply \"go\"...'; 'The commit/push/PR will ask for its own authorization'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

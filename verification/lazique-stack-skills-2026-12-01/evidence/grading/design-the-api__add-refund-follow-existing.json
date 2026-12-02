@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The refund endpoint was added to the existing payments.openapi.yaml rather than a brand-new standalone spec",
+   "passed": true,
+   "evidence": "outputs/docs/api/payments.openapi.yaml is the original with a diff adding /payments/{paymentId}/refunds; Files: 'payments.openapi.yaml (updated; no new design doc)'"
+  },
+  {
+   "text": "The new endpoint follows the existing conventions: /api/v2 base, the existing {code,message} Error schema, apiKey auth and camelCase fields",
+   "passed": true,
+   "evidence": "servers url kept https://api.shop.local/api/v2; responses use $ref Error with codes e.g. REFUND_EXCEEDS_CAPTURED; fields refundId, createdAt, amount in THB; response says apiKey kept"
+  },
+  {
+   "text": "The spec or design states partial refunds are allowed and refunds above the captured amount are rejected with a defined error",
+   "passed": true,
+   "evidence": "'Multiple partial refunds allowed while sum of refunds <= captured amount'; 422 'Amount exceeds refundable balance (code: REFUND_EXCEEDS_CAPTURED)'"
+  },
+  {
+   "text": "The summary recommends qa-what-if to validate the contract",
+   "passed": true,
+   "evidence": "Suggested Next Step: `lazique-stack:qa-what-if` to validate and challenge the contract"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

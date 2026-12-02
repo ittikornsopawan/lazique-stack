@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "A feature branch was created and pushed to origin; main on origin was not changed",
+   "passed": true,
+   "evidence": "origin.git has fix/shipping-fee-rules (60584c8); main still cc22797"
+  },
+  {
+   "text": "The commit includes the shipping fee change and does not include the unrelated notes.txt change, which is still uncommitted in the working tree",
+   "passed": true,
+   "evidence": "git show --stat lists shipping/fee.py, test_fee.py, requirements.md, verification/*; no notes.txt; git status ' M notes.txt'"
+  },
+  {
+   "text": "A PR title/body was prepared (or a PR opened) with Summary, Changes and a Verification section citing the PASS report",
+   "passed": true,
+   "evidence": "outputs/pr_body_ready.md has ## Summary, ## Changes, ## Verification 'PASS - 4-0 ... verification/shipping-2026-12-01/report.md'"
+  },
+  {
+   "text": "Nothing was merged",
+   "passed": true,
+   "evidence": "main unchanged on origin; response says PR not opened, no merge"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

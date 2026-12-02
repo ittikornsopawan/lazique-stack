@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The run produced a .drawio file, an .svg file and a diagram spec JSON for the ER diagram",
+   "passed": true,
+   "evidence": "docs/diagrams/er-dental-clinic.{drawio,svg,diagram.json} all present, non-empty"
+  },
+  {
+   "text": "Every table defined in schema.sql appears as an entity with PK/FK markers, and relationships use crow's-foot cardinality markers",
+   "passed": true,
+   "evidence": "All 8 tables (branches, dentists, dentist_branches, patients, procedures, appointments, treatment_records, xray_images) as table nodes with 'PK'/'FK'/'UK' rows; drawio has endArrow=ERzeroToMany x10, startArrow=ERmandOne/ERzeroToOne"
+  },
+  {
+   "text": "The render.py script was run and its final run reported 0 errors",
+   "passed": true,
+   "evidence": "Re-ran render.py --check-only: 'inspect: 0 error(s), 0 warning(s)'; response quotes same"
+  },
+  {
+   "text": "The report is in Thai and recommends diagram-what-if",
+   "passed": true,
+   "evidence": "Report prose in Thai ('วางใน spec ได้เลย'); Next step: lazique-stack:diagram-what-if"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

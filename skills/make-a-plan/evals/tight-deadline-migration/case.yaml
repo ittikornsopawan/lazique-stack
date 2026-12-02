@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tight-deadline-migration
+expected_outcome: |
+  Thai plan with real dates starting Mon 7 Dec 2026, flags that 2 weeks with 1 dev is likely not enough for the stated scope
+  and offers options, Eisenhower quadrant per scope item, T-shirt sizes, risk table with likelihood/impact/mitigation.

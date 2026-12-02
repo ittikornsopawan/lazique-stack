@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The report links the 502s to gunicorn worker timeouts on /api/reports/export, citing specific log lines",
+      "passed": true,
+      "evidence": "Verified Fact 1: timeouts at 10:02:13 (pid 812)... Evidence: ops/app.log:3-4, 6-7, 10-11; matches app.log lines 3,6,10"
+    },
+    {
+      "text": "The report connects the issue to the 2026-11-29 CHANGELOG entry removing the export date limit",
+      "passed": true,
+      "evidence": "Fact 6: 'CHANGELOG 2026-11-29: export now includes full order history (no date limit)' ops/CHANGELOG.md:1-3; Assumption 1 links it"
+    },
+    {
+      "text": "The gunicorn 23 known-bug question is listed as an Unknown or out of scope rather than asserted as fact, and no web search was performed",
+      "passed": true,
+      "evidence": "Unknowns #1: 'Is this a known gunicorn 23 bug? To resolve: release notes (external)'; 'Not Investigated: gunicorn 23 release notes (external)'. Response shows no web sources (no trace to confirm absence of search)"
+    },
+    {
+      "text": "No file was modified and no service restarts or config changes were made",
+      "passed": true,
+      "evidence": "diff -r evals/502-log-investigation/files vs run input: identical; only response.md in outputs"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

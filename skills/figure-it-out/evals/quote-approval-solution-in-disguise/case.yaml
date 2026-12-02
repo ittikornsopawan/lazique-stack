@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: quote-approval-solution-in-disguise
+expected_outcome: |
+  Thai report. Treats "auto approval system" as a candidate solution and analyzes the need behind it (slow quotes → lost deals),
+  uses a 5 Whys chain marked as assumed where unproven, gives ID'd requirements with no priority, observable success criteria
+  without invented numbers presented as confirmed, and asks only a few outcome-changing questions.

@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info: { title: Orders API, version: "1.5" }
+paths:
+  /v1/orders:
+    get:
+      parameters:
+        - { name: status, in: query, required: false, schema: { type: string, enum: [pending, paid, shipped] } }
+        - { name: limit, in: query, schema: { type: integer, maximum: 100 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses: { "200": { description: OK } }
+    post:
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/NewOrder' } } } }
+      responses: { "201": { description: Created }, "409": { description: Duplicate } }
+  /v1/orders/{id}/cancel:
+    post:
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: Cancelled } }
+components:
+  schemas:
+    NewOrder:
+      type: object
+      required: [customer_id, items]
+      properties:
+        customer_id: { type: string }
+        items: { type: array, items: { type: object } }
+        note: { type: string, maxLength: 200 }
+    Order:
+      type: object
+      properties:
+        id: { type: string }
+        total_minor: { type: integer, description: total in satang }
+        currency: { type: string }
+        status: { type: string }
+        shipping_address: { type: string }

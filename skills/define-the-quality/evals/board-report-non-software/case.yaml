@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: board-report-non-software
+expected_outcome: |
+  English quality requirements for a non-software process using accuracy/timeliness/consistency style attributes;
+  deadline (3 business days before the 10th) marked Confirmed; other targets Proposed; no software metrics like latency/uptime.

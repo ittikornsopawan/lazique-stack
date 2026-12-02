@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: plan-from-analysis
+expected_outcome: |
+  Plan reuses FR/OBJ IDs from the provided analysis, uses relative timeline (no dates given), measures before building,
+  Eisenhower per item, no invented deadline, suggests next skill.
+context:
+  scaffold_script: place-files.sh

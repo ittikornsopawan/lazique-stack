@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "Requirements are in a table with metric, target, how measured and a Confirmed/Proposed status for each",
+   "passed": true,
+   "evidence": "Table columns: Attribute | Requirement | Metric | Target | How measured | Status, NFR-01..14 each with Confirmed/Proposed"
+  },
+  {
+   "text": "Numbers the user did not give (e.g. concurrent users, latency, uptime) are marked Proposed with a rationale, while 50,000 tickets per round is treated as confirmed",
+   "passed": true,
+   "evidence": "NFR-01 50,000 'Confirmed - user'; NFR-04 200,000 concurrent 'Proposed - สมมติ demand ~10x'; NFR-05/06 latency Proposed; NFR-03 99.95% 'Proposed' (rationale thinner on some rows such as NFR-06, but assumptions section explains basis)"
+  },
+  {
+   "text": "There is a requirement that tickets are never oversold (inventory consistency) with a way to measure it",
+   "passed": true,
+   "evidence": "NFR-02 'ห้ามขายเกินจำนวนบัตร' target '= 0 เสมอ'; measured by reconciliation job every minute + load test 10x over stock"
+  },
+  {
+   "text": "The report explains what 'never go down' realistically costs or conflicts with, and lists attributes deliberately not covered",
+   "passed": true,
+   "evidence": "Conflicts & Cost Notes: '\"ห้ามล่มเด็ดขาด\" = 100% เป็นไปไม่ได้... ทุก 9 ที่เพิ่มต้องมี multi-region active-active'; 'Not Covered' section lists security, maintainability, privacy"
+  },
+  {
+   "text": "The report is in Thai with technical terms in English",
+   "passed": true,
+   "evidence": "Report in Thai with terms such as waiting room, p95, idempotent, RPO/RTO, load test"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "pass_rate": 1.0
+ }
+}

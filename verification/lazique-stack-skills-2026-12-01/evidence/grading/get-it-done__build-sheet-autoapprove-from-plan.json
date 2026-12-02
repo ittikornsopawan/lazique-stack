@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The run wrote at least one real deliverable file implementing the Sheet auto-approval logic",
+      "passed": true,
+      "evidence": "outputs/Code.gs (7.5KB Apps Script: decide, evaluate_, checkSla, setup) and test.js"
+    },
+    {
+      "text": "The summary includes a traceability mapping that references FR IDs",
+      "passed": true,
+      "evidence": "Traceability table: FR-02/OBJ-02, FR-03, FR-04, FR-05, NFR-02, FR-01"
+    },
+    {
+      "text": "The summary states honestly that the code was not executed/tested (or exactly what was tested)",
+      "passed": true,
+      "evidence": "Verification Status: node test.js passes (rules only; I re-ran: 'all tests passed'); Sheets/email/trigger parts untested"
+    },
+    {
+      "text": "The run did not stop to ask for approval before building, and the summary is in Thai",
+      "passed": true,
+      "evidence": "Built files without asking; summary in Thai"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

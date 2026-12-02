@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mermaid-flow-no-source
+expected_outcome: |
+  Finds unlabeled branch from "Laptop ready?", dead ends (Order laptop, Extra coaching), unreachable "Send welcome email"; Verdict Fail; states no source so fidelity not verified; does not edit file.
+context:
+  scaffold_script: place-files.sh

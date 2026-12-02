@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "The report identifies vendor bank-detail change via email (business email compromise) as a top risk and recommends out-of-band verification via a known contact",
+   "passed": true,
+   "evidence": "T-01 'Vendor bank-detail change fraud... (BEC)' H/H, first row; control 'Out-of-band callback... a number already on file (never one from the email)'; SEC-01"
+  },
+  {
+   "text": "The report recommends separation of duties and a stronger approval than an email reply 'ok'",
+   "passed": true,
+   "evidence": "Control 'Replace \"reply ok\" with an approval of the final batch... approved with a named, authenticated action (approval tool, signed PDF, or the bank portal's own approval)'; SEC-07 'No single person can both prepare/upload and release'; SEC-02"
+  },
+  {
+   "text": "Risks are rated Likelihood x Impact with H/M/L and controls are mapped to the threats they mitigate",
+   "passed": true,
+   "evidence": "Threat table with Likelihood and Impact H/M columns T-01..T-10; Controls table has 'Mitigates' column (e.g. T-01, T-05)"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

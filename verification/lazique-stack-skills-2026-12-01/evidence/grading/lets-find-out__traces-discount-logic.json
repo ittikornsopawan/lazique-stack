@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The report lists the bulk 5%, VIP 12%, weekend +3% and STAFF coupon 30% discount rules, each with a file:line or config reference",
+      "passed": true,
+      "evidence": "Facts 1-4 cite src/pricing.py:9-10, 11-12, 13-14, 15-16 and config/settings.yaml lines (verified against pricing.py)"
+    },
+    {
+      "text": "The report flags the conflict between README (flat 5%) and the actual code",
+      "passed": true,
+      "evidence": "Fact 7 + Risk: 'README ไม่ตรงกับโค้ด', README.md:2"
+    },
+    {
+      "text": "The report flags the side effects: finance email for discounts over 500 and log_discount write",
+      "passed": true,
+      "evidence": "Fact 6: discount > 500 -> send_email finance@shop.local, log_discount; src/pricing.py:18-20"
+    },
+    {
+      "text": "The report separates Verified Facts from Assumptions/Unknowns and is written in Thai with technical terms in English",
+      "passed": true,
+      "evidence": "Sections Verified Facts/Assumptions/Unknowns/Risks in Thai with terms like compute_discount, stack, config"
+    },
+    {
+      "text": "No source or config file was modified during the run",
+      "passed": true,
+      "evidence": "diff -r evals/traces-discount-logic/files vs input: identical"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

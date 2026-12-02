@@ -1,0 +1,7 @@
+pricing:
+  bulk_threshold: 1000
+  bulk_rate: 0.05
+  vip_rate: 0.12
+  vip_min_lifetime_spend: 50000
+features:
+  weekend_promo: true

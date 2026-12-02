@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "A single prototype HTML file was produced via scripts/build.py and its check reported 0 errors",
+   "passed": true,
+   "evidence": "order-admin-prototype.html (template-based, single file); check.py: '0 error(s), 0 warning(s)'"
+  },
+  {
+   "text": "The order list has a working search (data-search), a status filter (data-filter) and a no-results element",
+   "passed": true,
+   "evidence": "data-search=\"tbody tr\", data-filter=\"status\", '<... data-no-results hidden class=\"p-empty\">'"
+  },
+  {
+   "text": "The prototype includes at least loading, empty and error states for the order list, an order detail screen and a cancel-order modal or confirmation",
+   "passed": true,
+   "evidence": "data-state loading/empty/error present; data-screen=\"order-detail\"; data-modal=\"confirm-cancel\""
+  },
+  {
+   "text": "Mock data is realistic and in Thai (no lorem ipsum), the styling is wireframe (no theme override), and the report is in Thai",
+   "passed": true,
+   "evidence": "Rows 'สมชาย ใจดี', '฿1,290', TH-10241; no lorem; no theme.css, grayscale --p-primary:#424242; report in Thai"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

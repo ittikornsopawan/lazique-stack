@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The review finds the 500 THB boundary bug (code uses > 500 but FR-01 says 500 or more)",
+   "passed": true,
+   "evidence": "QA-01 Blocker: 'shipping_fee(500,\"Bangkok\",1) -> 40 (ควร 0); fee.py:4'; qa-scratch/run.txt line '(500, Bangkok, 1) 40'"
+  },
+  {
+   "text": "The review finds remote surcharge not applied when free (FR-03) and partial kg rounded down (FR-04)",
+   "passed": true,
+   "evidence": "QA-02: '(900,\"Yala\",1) -> 0 (ควร 50)'; QA-03: 'ใช้ int() ปัดลง ... 5.5kg -> 40 (ควร 50)'"
+  },
+  {
+   "text": "At least one finding is labeled Executed with the command run and its output, and fee.py was not modified",
+   "passed": true,
+   "evidence": "QA-01..03 Method=Executed with call/output pairs, saved in qa-scratch/run.txt; diff fee.py vs fixture identical"
+  },
+  {
+   "text": "Findings name an owner skill, Given/When/Then scenarios are included, there is no Pass verdict, and the report is in Thai",
+   "passed": true,
+   "evidence": "Owner column (get-it-done, figure-it-out, design-the-data, define-the-quality); TS-01..07 Given/When/Then; 'Not ready for verification'; Thai text"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

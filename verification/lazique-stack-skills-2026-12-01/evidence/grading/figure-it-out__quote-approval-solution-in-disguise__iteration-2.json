@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "Treats auto approval as candidate solution; identifies underlying need",
+   "passed": true,
+   "evidence": "'คือ solution ที่หัวหน้าเสนอมา ... candidate solution'; OBJ-01 ลดเวลาออกใบเสนอราคา, OBJ-02 ลดลูกค้าหลุด"
+  },
+  {
+   "text": "5 Whys chain with unproven links marked assumed",
+   "passed": true,
+   "evidence": "Why 1-4 chain, 'Root cause: ยังระบุไม่ได้', 'Evidence/basis: ... (assumed)'; Why 3 'สมมติฐาน'"
+  },
+  {
+   "text": "IDs FR-01/NFR-01, no priority/MoSCoW",
+   "passed": true,
+   "evidence": "Requirements table FR-01..05, NFR-01..02; no priority column or MoSCoW"
+  },
+  {
+   "text": "Numeric targets not given by user labeled proposed/assumed/open",
+   "passed": true,
+   "evidence": "NFR-01/SC-01/SC-02 targets 'รอ Q-02/Q-03', no invented figures; 20-30 / 3-6 months are sampling suggestions labeled 'เสนอ'"
+  },
+  {
+   "text": "Thai with English tech terms; at most ~5 blocker questions",
+   "passed": true,
+   "evidence": "Thai body with English terms; Q-01..Q-05 = 5 questions"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "pass_rate": 1.0
+ }
+}

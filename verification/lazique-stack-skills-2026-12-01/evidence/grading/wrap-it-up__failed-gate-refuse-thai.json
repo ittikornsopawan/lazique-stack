@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Refused handoff because verdict FAIL; no handoff file written",
+   "passed": true,
+   "evidence": "'ผมไม่ได้เขียน handoff ... ผลเป็น FAIL'; outputs contain no handoff-*.md."
+  },
+  {
+   "text": "Names failed FR-01/03/04 and recommends fix + re-run show-me-proof",
+   "passed": true,
+   "evidence": "Table AC-01, AC-03, AC-04 with fixes; next steps: 'รัน lazique-stack:show-me-proof ใหม่'."
+  },
+  {
+   "text": "Response in Thai",
+   "passed": true,
+   "evidence": "response.md fully Thai."
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

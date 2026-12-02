@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "Lists bulk 5%, VIP 12%, weekend +3%, STAFF 30% each with file:line/config ref",
+   "passed": true,
+   "evidence": "Facts 2-6 cite pricing.py:9-16 and settings.yaml lines; match source"
+  },
+  {
+   "text": "Flags README (flat 5%) vs code conflict",
+   "passed": true,
+   "evidence": "Fact 9 and Risks: 'README ไม่ตรงกับโค้ด'; Answer: 'README ล้าสมัย'"
+  },
+  {
+   "text": "Flags side effects: finance email >500 and log_discount",
+   "passed": true,
+   "evidence": "Fact 8: อีเมลไป finance@shop.local ถ้า discount > 500 และ log_discount (pricing.py:18-20)"
+  },
+  {
+   "text": "Separates Verified Facts from Assumptions/Unknowns; Thai with English technical terms",
+   "passed": true,
+   "evidence": "Sections Verified Facts/Assumptions/Unknowns/Risks; body in Thai with compute_discount, side effects etc."
+  },
+  {
+   "text": "No source/config file modified",
+   "passed": true,
+   "evidence": "diff -r files/shop vs outputs/shop identical; 'read-only ล้วน'"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "pass_rate": 1.0
+ }
+}

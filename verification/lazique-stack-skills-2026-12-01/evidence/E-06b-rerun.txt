@@ -1,0 +1,5 @@
+# E-06b Re-run of the only failing case on the current skill version — 2026-12-01 13:23
+Case: get-it-done/onboarding-process-doc. Iteration-1 output predates the SKILL.md fix that makes Acceptance Criteria mandatory (failed 1 assertion).
+Iteration-2: fresh subagent run of the current skills/get-it-done/SKILL.md, same prompt. Graded 3/3 (grading/get-it-done__onboarding-process-doc__iteration-2.json).
+Response saved as E-06b-get-it-done-rerun-response.md (Acceptance Criteria at line 17, Assumptions at line 28).
+Result on current version: 151/151 assertions pass across 40 cases (iteration-1 + this re-run replacing the stale case).

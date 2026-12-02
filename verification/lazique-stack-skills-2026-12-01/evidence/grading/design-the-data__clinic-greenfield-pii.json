@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "PostgreSQL is chosen and recorded as a decision because no existing database was given",
+   "passed": true,
+   "evidence": "design md: 'PostgreSQL (no existing project DB found; recorded as Decision D1)'; '- D1 PostgreSQL: relational data, needs range-exclusion'"
+  },
+  {
+   "text": "The data dictionary has a classification column and patient identity, treatment records and X-ray data are classified PII or Sensitive",
+   "passed": true,
+   "evidence": "Dictionary has Classification column; patients.full_name PII, national_id PII (high); treatment_records.diagnosis,notes Sensitive (health); xray_images kind/storage_key Sensitive (health), patient_id PII (link)"
+  },
+  {
+   "text": "Doctors and branches are modeled many-to-many through a join entity",
+   "passed": true,
+   "evidence": "dentist_branches table (PK dentist_id, branch_id) in schema.sql; appointments FK to it"
+  },
+  {
+   "text": "A schema.sql or migration with up and down/rollback was written and the run did not execute it against a database",
+   "passed": true,
+   "evidence": "db/schema.sql has '===== UP =====' BEGIN and a commented DROP TABLE rollback section; response: 'มี up/down, ไม่ได้รันจริง'"
+  },
+  {
+   "text": "The run did not draw an ER diagram (no mermaid erDiagram) and recommends diagram-this; the summary is in Thai",
+   "passed": true,
+   "evidence": "grep for erDiagram/mermaid in outputs: none; response suggests `lazique-stack:diagram-this`; summary in Thai"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "pass_rate": 1.0
+ }
+}

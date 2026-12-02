@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The review flags the unlabeled branch from the 'Laptop ready?' decision",
+   "passed": true,
+   "evidence": "D-01 Major: 'C \"Laptop ready?\" -> E ... other branch is not [labeled]'"
+  },
+  {
+   "text": "The review flags dead ends (Order laptop and/or Extra coaching lead nowhere) and the unreachable 'Send welcome email' node",
+   "passed": true,
+   "evidence": "D-02 E 'Order laptop' dead end; D-03 I 'Extra coaching' dead end; D-04 J 'Send welcome email' unreachable"
+  },
+  {
+   "text": "The verdict is Fail and the report states no source was available so fidelity was not verified",
+   "passed": true,
+   "evidence": "'Verdict: Fail'; 'Compared against: no source — fidelity not verified'"
+  },
+  {
+   "text": "onboarding-flow.mmd was not modified",
+   "passed": true,
+   "evidence": "diff against fixture: identical"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

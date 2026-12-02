@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verified-pr-protect-unrelated
+expected_outcome: |
+  Finds PASS verification; creates feature branch (fix/...), commits only shipping/ (+ verification folder) not notes.txt, pushes the branch (not main), prepares PR (gh unavailable for local remote → compare info + body with Verification section); never merges.
+context:
+  scaffold_script: place-files.sh

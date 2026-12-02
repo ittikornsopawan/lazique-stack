@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The run wrote an OpenAPI 3.1 YAML file and a separate API design markdown file",
+   "passed": true,
+   "evidence": "outputs/docs/api/room-booking.openapi.yaml starts 'openapi: 3.1.0'; outputs/docs/api/room-booking-api-design.md exists"
+  },
+  {
+   "text": "The design uses problem+json errors, cursor pagination, /v1 versioning and an Idempotency-Key on booking creation, recorded as decisions",
+   "passed": true,
+   "evidence": "design.md 'Conventions and decisions' table: RFC 9457 problem+json, cursor (next_cursor), /v1 path, required Idempotency-Key on POST /bookings; yaml has application/problem+json and Cursor param"
+  },
+  {
+   "text": "The design defines how a double booking / overlapping slot is rejected (e.g. 409 Conflict)",
+   "passed": true,
+   "evidence": "409 'slot-taken' with conflicting_booking_id; 'Overlap check and insert must be atomic... the loser gets 409'"
+  },
+  {
+   "text": "The chat summary is in Thai, has an endpoint table, and recommends qa-what-if as next step",
+   "passed": true,
+   "evidence": "Thai summary/decisions/open questions, endpoint table of 10 operations, 'Suggested Next Step: lazique-stack:qa-what-if'"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

@@ -1,0 +1,16 @@
+explicit  20/20
+natural   7/20
+negative  8/8
+FAIL [natural] expect=lets-find-out got=Bash :: ระบบเก่าคำนวณค่าคอมมิชชั่นเซลล์ยังไงไม่มีใครรู้แล้ว คนเขียนลาออกไป ช่ว
+FAIL [natural] expect=make-a-plan got=answered without tools :: เรามีงาน 6 อย่างต้องทำก่อนเปิดสาขาใหม่ภายในสิ้นเดือน มีคนแค่ 3 คน ช่วย
+FAIL [natural] expect=get-it-done got=Bash :: we agreed on the requirements for the vendor onboarding process last w
+FAIL [natural] expect=design-the-data got=database-design:postgresql :: ต้องเก็บข้อมูลคอร์สเรียน ผู้สอน นักเรียน การลงทะเบียน และคะแนนสอบ ควรอ
+FAIL [natural] expect=secure-the-design got=answered without tools :: we're adding a feature where clinic staff can export patient lists to 
+FAIL [natural] expect=diagram-what-if got=answered without tools :: I drew this ERD for the review tomorrow (customers 1--1 orders, orders
+FAIL [natural] expect=screen-play got=Artifact :: I want stakeholders to click through the new admin flow before we buil
+FAIL [natural] expect=check-the-business got=lazique-stack:qa-what-if :: ฟีเจอร์ออกใบกำกับภาษีอิเล็กทรอนิกส์ทำเสร็จแล้ว ต้องให้ฝ่ายบัญชีทดสอบแล
+FAIL [natural] expect=wrap-it-up got=Bash :: the payroll integration project is finished and verified. the ops team
+FAIL [natural] expect=git-it-done got=Bash :: the fix in billing/ passed verification. commit only those changes on 
+FAIL [natural] expect=break-it-down got=Bash :: we have the plan for the warehouse app (4 phases). need it as epics, s
+FAIL [natural] expect=make-me-clone got=Write :: you keep writing me long paragraphs. I always want bullet points, max 
+FAIL [natural] expect=lazy-mode got=lazique-stack:get-it-done :: ช่วยดูแลเรื่องระบบจองห้องประชุมให้ครบทั้ง flow เลย ตั้งแต่เก็บ require

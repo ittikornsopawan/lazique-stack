@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: booking-hifi-brand
+expected_outcome: |
+  Hi-fi prototype with a theme.css mapping the given brand tokens to --p-* tokens, flow: pick time → free rooms → book → success, plus conflict/error state when room just taken; check.py 0 errors; English report.
+context:
+  scaffold_script: place-files.sh

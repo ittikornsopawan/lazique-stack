@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sequence-from-openapi
+expected_outcome: |
+  Sequence diagram using presentation preset, lifelines for user/client, API, Google, (DB); messages use the spec's real paths; conflict path shown (409, alt group); renderer 0 errors; English report.
+context:
+  scaffold_script: place-files.sh

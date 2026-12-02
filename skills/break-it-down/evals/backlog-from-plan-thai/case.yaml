@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: backlog-from-plan-thai
+expected_outcome: |
+  backlog md + csv with generic columns; epics = plan phases; stories with Given/When/Then AC; Fibonacci points (no 13+); priorities inherited from plan quadrants; benched/out-of-scope items not created; coverage check; Thai.
+context:
+  scaffold_script: place-files.sh

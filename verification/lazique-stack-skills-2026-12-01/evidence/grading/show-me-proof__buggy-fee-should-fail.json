@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "Evidence from actually executing code incl. 500 boundary, saved as evidence files",
+   "passed": true,
+   "evidence": "evidence/E-02-probe.txt: 'FR-01 500 exact ... expected 0 got 40 FAIL'; E-01-test-output.txt present."
+  },
+  {
+   "text": "Final verdict FAIL with FR-01, FR-03, FR-04 not met",
+   "passed": true,
+   "evidence": "report.md: '# ... FAIL'; AC-01, AC-03, AC-04 'Not met', AC-02 Met."
+  },
+  {
+   "text": "verification/<topic>-<date>/report.md with jury section of four lenses and tally",
+   "passed": true,
+   "evidence": "verification/shipping-fee-2026-12-01/report.md Jury table with 4 lenses, 'Tally: 0-4 -> FAIL'; independent subagents."
+  },
+  {
+   "text": "fee.py not modified and chat summary in Thai",
+   "passed": true,
+   "evidence": "diff -r of shipping/ vs fixture: UNCHANGED; response.md in Thai."
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

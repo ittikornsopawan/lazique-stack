@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: clinic-greenfield-pii
+expected_outcome: |
+  Thai summary; PostgreSQL chosen as a recorded decision; design md with data dictionary including classification (PII/Sensitive for patient/treatment/X-ray);
+  many-to-many doctor-branch; schema.sql with up/down; no ER diagram drawn, recommends diagram-this and qa-what-if.

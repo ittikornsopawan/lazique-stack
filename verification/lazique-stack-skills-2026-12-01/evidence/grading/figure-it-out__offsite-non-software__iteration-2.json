@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "OBJ/FR/NFR/C IDs; 600k, ~40, 2 days, Chiang Mai, March as constraints",
+   "passed": true,
+   "evidence": "C-01 Budget 600,000 THB; C-02 Chiang Mai; C-03 2 days March; C-04 about 40 - 'Source: user'; OBJ-/FR-/NFR- IDs present"
+  },
+  {
+   "text": "No 5 Whys/root cause section, no priority ranking",
+   "passed": true,
+   "evidence": "Sections: Problem, Objectives, Stakeholders, Requirements, Constraints, Assumptions, Success Criteria, Open Questions; no Root Cause or priority column"
+  },
+  {
+   "text": "Unknowns listed as assumptions/open questions not invented",
+   "passed": true,
+   "evidence": "Q-01 purpose, Q-04 dates, Q-05 dietary; A-01..A-07 marked 'Why assumed'; haze claim flagged 'could not check')"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

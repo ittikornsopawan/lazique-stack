@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: prisma-rename-safe-migration
+expected_outcome: |
+  Stays on MySQL + Prisma; proposes multi-step backward-compatible migration (add column, backfill, switch, then drop/constrain), does not make phone NOT NULL
+  in one step on 2M rows without backfill strategy, flags data-loss risk of rename, does not execute migrations.
+context:
+  scaffold_script: place-files.sh

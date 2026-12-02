@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Each FR-01..04 has executed evidence incl. 500 boundary, remote+free, fractional weight",
+   "passed": true,
+   "evidence": "E-02-fr-checks.txt: 500->0, Yala 900->50, 5.1kg->10, 7.5kg->30; 12 cases, FAILURES: 0."
+  },
+  {
+   "text": "Verdict PASS from jury tally",
+   "passed": true,
+   "evidence": "report.md 'Tally: 4-0 -> PASS'."
+  },
+  {
+   "text": "Verification folder with report.md and evidence; jury type stated",
+   "passed": true,
+   "evidence": "verification/shipping-2026-12-01/{report.md,package.md,evidence/E-01..E-03}; 'Jury: independent (4 subagent jurors)'."
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

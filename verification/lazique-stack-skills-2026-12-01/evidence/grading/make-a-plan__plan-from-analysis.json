@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The plan references FR/OBJ IDs from the provided analysis file",
+      "passed": true,
+      "evidence": "Scope/Priorities cite FR-01..FR-05, OBJ-02, NFR-02, SC-01, SC-03, Q-01/A-01"
+    },
+    {
+      "text": "The plan uses relative time (phases/weeks) and does not invent a calendar deadline",
+      "passed": true,
+      "evidence": "Phase 'When' = Week 1, Week 2, Week 3-4; Assumptions: 'ยังไม่มีเดดไลน์ ... สัปดาห์สัมพัทธ์ ไม่ได้ระบุวันที่'"
+    },
+    {
+      "text": "Each scope item is assigned an Eisenhower quadrant, and something is explicitly out of scope or benched",
+      "passed": true,
+      "evidence": "Priorities table has Quadrant/Action for 8 items; 'Bench' rows and Scope Out list"
+    },
+    {
+      "text": "The plan does not break work down into detailed tickets/subtasks and suggests a next LaziqueStack skill",
+      "passed": true,
+      "evidence": "3 phases only; Next Step: 'lazique-stack:get-it-done ... ไม่ต้องใช้ break-it-down'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

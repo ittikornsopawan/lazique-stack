@@ -1,0 +1,172 @@
+# E-07 Grilling & skill-creator evidence from session transcript (read-only parse)
+source: session transcript 1b61f484-….jsonl
+
+## Skill tool invocations (2)
+  2026-12-01T01:24:06  mattpocock-skills:grilling
+  2026-12-01T01:30:47  anthropic-skills:skill-creator
+
+## AskUserQuestion calls: 24  (questions total: 93)
+  #01 2026-12-01T01:24:46 skill=framework/loop setup questions=4 thai=True answered
+       - Q1 — Packaging: handoff กำหนด invocation เป็น `lazique-stack:{skill-name}` ซึ่งตรงกับรูปแบบ Claude Code plugin
+       - Q2 — ลำดับการสร้าง 20 skills: จะทำตามลำดับไหน?
+       - Q3 — Shared standards (Handoff Contract 12 ข้อ, Facts/Assumptions/Unknowns, report format) จะเก็บที่ไหน?
+       - Q4 — ภาษาของเนื้อหา SKILL.md และ output ที่ skill ตอบ?
+  #02 2026-12-01T01:27:22 skill=framework/loop setup questions=4 thai=True answered
+       - Q5 — ระดับ Testing ตอนใช้ skill-creator (ใช้กับทุก 20 skills): skill-creator แบบเต็มจะรัน eval หลาย prompt เที
+       - Q6 — lets-find-out: ขอบเขตการกระทำตอนสืบค้น (code, API, DB, logs) ควรเป็นแบบไหน?
+       - Q7 — lets-find-out: Findings ส่งมอบที่ไหน?
+       - Q8 — lets-find-out: ทุก Verified Fact ต้องมี evidence อ้างอิง (file:line / command output / URL) และถ้าอ้างไม่
+  #03 2026-12-01T01:30:00 skill=?                    questions=1 thai=True answered
+       - Q9 — lets-find-out: ครอบคลุม external research (web search, เอกสาร vendor/library docs) ด้วยไหม? handoff เน้น 
+  #04 2026-12-01T01:35:02 skill=figure-it-out        questions=4 thai=True answered
+       - figure-it-out Q1 — การถาม user: ตอนวิเคราะห์ปัญหา/requirements มักขาดข้อมูล (เป้าหมาย, stakeholders, success c
+       - figure-it-out Q2 — Requirement format สำหรับ Traceability?
+       - figure-it-out Q3 — ถ้าต้องรู้ Current State จากระบบจริง (code/DB/logs) จะทำเองแค่ไหน?
+       - figure-it-out Q4 — Output ส่งที่ไหน? และใช้ Root Cause technique อะไร?
+  #05  skill=figure-it-out        questions=4 thai=True answered
+       - figure-it-out Q1 — การถาม user: ตอนวิเคราะห์ปัญหา/requirements มักขาดข้อมูล (เป้าหมาย, stakeholders, success c
+       - figure-it-out Q2 — Requirement format สำหรับ Traceability?
+       - figure-it-out Q3 — ถ้าต้องรู้ Current State จากระบบจริง (code/DB/logs) จะทำเองแค่ไหน?
+       - figure-it-out Q4 — Output ส่งที่ไหน? และใช้ Root Cause technique อะไร?
+  #06 2026-12-01T01:41:05 skill=make-a-plan          questions=4 thai=True answered
+       - make-a-plan Q1 — Timeline: แผนควรใส่เวลาแบบไหน?
+       - make-a-plan Q2 — Eisenhower Priority Model (Do it now / Decide / Delegate / Bench) ใช้กับอะไร?
+       - make-a-plan Q3 — Effort estimate?
+       - make-a-plan Q4 — Risks format?
+  #07 2026-12-01T01:45:18 skill=get-it-done          questions=4 thai=True answered
+       - get-it-done Q1 — "Work Product Creation" หมายถึงลงมือสร้างของจริง (เช่น เขียน code, สร้าง document, process) ด
+       - get-it-done Q2 — Deliverable ส่งที่ไหน?
+       - get-it-done Q3 — ถ้างานมีส่วน API/Data/Security/Quality ที่มี specialist skill ดูแล จะทำยังไง?
+       - get-it-done Q4 — ต้องขอ approval ก่อนลงมือสร้างไหม?
+  #08 2026-12-01T01:48:46 skill=design-the-api       questions=4 thai=True answered
+       - design-the-api Q1 — Default API style เมื่อ user ไม่ระบุ?
+       - design-the-api Q2 — Output อะไรบ้าง?
+       - design-the-api Q3 — Conventions (error format, pagination, versioning, idempotency) เมื่อ project ไม่มีของเดิม
+       - design-the-api Q4 — Validate spec ยังไง?
+  #09 2026-12-01T01:53:12 skill=design-the-data      questions=4 thai=True answered
+       - design-the-data Q1 — Physical model เมื่อไม่รู้ database?
+       - design-the-data Q2 — Output files?
+       - design-the-data Q3 — Normalization default?
+       - design-the-data Q4 — ใส่ Data Classification (PII/Sensitive/Internal/Public) ต่อ attribute ใน data dictionary 
+  #10 2026-12-01T01:56:29 skill=define-the-quality   questions=4 thai=True answered
+       - define-the-quality Q1 — ถ้า user ไม่ให้ตัวเลข target (เช่น response time, uptime) จะทำยังไง? (handoff ห้ามสร้า
+       - define-the-quality Q2 — รูปแบบ NFR?
+       - define-the-quality Q3 — ครอบคลุม attribute แค่ไหน?
+       - define-the-quality Q4 — Output ส่งที่ไหน?
+  #11 2026-12-01T01:58:46 skill=secure-the-design    questions=4 thai=True answered
+       - secure-the-design Q1 — Threat modeling method?
+       - secure-the-design Q2 — Risk rating?
+       - secure-the-design Q3 — Compliance (PDPA, GDPR, PCI-DSS, HIPAA...)?
+       - secure-the-design Q4 — ขอบเขตการตรวจ และ output?
+  #12 2026-12-01T02:01:16 skill=diagram-this         questions=4 thai=True answered
+       - diagram-this Q1 — Diagram types (handoff Open Decision #8): confirmed แล้ว 3 แบบ (Sequence, ER, Flowchart) + p
+       - diagram-this Q2 — Rendering pipeline (output .drawio + .svg + editable web): จะสร้างยังไง?
+       - diagram-this Q3 — ตอนตอบ design-the-data คุณบอก "ER ใช้ skill diagram design" — หมายถึงอะไร?
+       - diagram-this Q4 — Shared Diagram Design System (tokens + presets Standard/Dark/Presentation) หน้าตาแบบไหน?
+  #13 2026-12-01T02:07:13 skill=diagram-what-if      questions=4 thai=True answered
+       - diagram-what-if Q1 — เจอปัญหาใน diagram แล้วทำยังไง? (handoff: ไม่ใช่เจ้าของการสร้าง diagram)
+       - diagram-what-if Q2 — ตรวจ logic เทียบกับอะไร?
+       - diagram-what-if Q3 — Severity + verdict?
+       - diagram-what-if Q4 — รับ diagram แบบไหนบ้าง?
+  #14 2026-12-01T02:10:03 skill=screen-play          questions=4 thai=True answered
+       - screen-play Q1 — Tech ของ prototype workspace (sidebar 220px + canvas 16:9 + floating dock)?
+       - screen-play Q2 — ปุ่ม "AI Generation" ใน dock ควรทำอะไร (ไฟล์ HTML ไม่มี backend)?
+       - screen-play Q3 — Fidelity default?
+       - screen-play Q4 — Mock data และการทดสอบ prototype?
+  #15 2026-12-01T02:14:41 skill=qa-what-if           questions=4 thai=True answered
+       - qa-what-if Q1 — รัน test จริงได้ไหม? (handoff ให้แยก Reasoned Simulation / Static Inspection / Actually Execut
+       - qa-what-if Q2 — Severity + verdict?
+       - qa-what-if Q3 — เจอปัญหาแล้วทำยังไง?
+       - qa-what-if Q4 — Output เพิ่มเติม?
+  #16 2026-12-01T02:17:48 skill=wait-what-changed    questions=4 thai=True answered
+       - wait-what-changed Q1 — Baseline vs Updated หามาจากไหน?
+       - wait-what-changed Q2 — ระดับการเทียบ?
+       - wait-what-changed Q3 — Impact + compatibility rating?
+       - wait-what-changed Q4 — Output?
+  #17 2026-12-01T02:20:04 skill=show-me-proof        questions=4 thai=True answered
+       - show-me-proof Q1 — "Four Jurors + One Judge" ทำจริงยังไง?
+       - show-me-proof Q2 — เก็บ evidence เองได้ไหม หรือตัดสินจากที่มีเท่านั้น?
+       - show-me-proof Q3 — ถ้าไม่มี acceptance criteria ที่ชัดเจน?
+       - show-me-proof Q4 — Output?
+  #18 2026-12-01T02:22:42 skill=check-the-business   questions=4 thai=True answered
+       - check-the-business Q1 — Actual stakeholder acceptance ทำยังไง (AI เป็น stakeholder จริงไม่ได้)?
+       - check-the-business Q2 — UAT scenario format?
+       - check-the-business Q3 — Test data planning?
+       - check-the-business Q4 — Acceptance status?
+  #19 2026-12-01T02:24:42 skill=wrap-it-up           questions=4 thai=True answered
+       - wrap-it-up Q1 — Handover document ส่งที่ไหน?
+       - wrap-it-up Q2 — ถ้า verification (show-me-proof) ยังไม่ Pass หรือไม่ได้ทำ?
+       - wrap-it-up Q3 — รวบรวมข้อมูลยังไง?
+       - wrap-it-up Q4 — ผู้รับ (audience)?
+  #20 2026-12-01T02:27:14 skill=git-it-done          questions=4 thai=True answered
+       - git-it-done Q1 — อะไรนับเป็น Authorization ให้ commit/push?
+       - git-it-done Q2 — Branch + commit message convention?
+       - git-it-done Q3 — สร้าง PR ยังไง?
+       - git-it-done Q4 — PR ต้องผ่าน show-me-proof ก่อนไหม?
+  #21 2026-12-01T02:29:53 skill=break-it-down        questions=4 thai=True answered
+       - break-it-down Q1 — Output format สำหรับนำเข้า PM tools?
+       - break-it-down Q2 — Estimate ระดับ item?
+       - break-it-down Q3 — Priority มาจากไหน?
+       - break-it-down Q4 — Story format?
+  #22 2026-12-01T02:32:23 skill=make-me-clone        questions=4 thai=True answered
+       - make-me-clone Q1 — เก็บ 'user model' (preferences, decision patterns, quality bar) ไว้ที่ไหน?
+       - make-me-clone Q2 — เรียนรู้/บันทึกเมื่อไหร่?
+       - make-me-clone Q3 — โครงสร้าง user model?
+       - make-me-clone Q4 — การใช้ model ตัดสินแทน user ได้แค่ไหน?
+  #23 2026-12-01T02:34:43 skill=lazy-mode            questions=4 thai=True answered
+       - lazy-mode Q1 — Skill Registry (Open Decision #6) เก็บยังไง?
+       - lazy-mode Q2 — Workflow Engine + Persistence (Open Decision #4, #7)?
+       - lazy-mode Q3 — Playbook library + auto-save/approval (Open Decision #1, #2)?
+       - lazy-mode Q4 — Starter playbooks ที่ bundle มาด้วย?
+  #24 2026-12-01T02:36:04 skill=lazy-mode            questions=4 thai=True answered
+       - lazy-mode Q5 — Workflow visualization (Open Decision #5) แสดง workflow ให้ user ดูยังไง?
+       - lazy-mode Q6 — Playbook versioning (Open Decision #3)?
+       - lazy-mode Q7 — Token analytics (Open Decision #9)?
+       - lazy-mode Q8 — ต้องขอ approval แผน workflow ก่อน execute เมื่อไหร่?
+
+## Coverage: grilling rounds per skill
+  lets-find-out        rounds=0
+  figure-it-out        rounds=2
+  make-a-plan          rounds=1
+  get-it-done          rounds=1
+  design-the-api       rounds=1
+  design-the-data      rounds=1
+  define-the-quality   rounds=1
+  secure-the-design    rounds=1
+  diagram-this         rounds=1
+  diagram-what-if      rounds=1
+  screen-play          rounds=1
+  qa-what-if           rounds=1
+  wait-what-changed    rounds=1
+  show-me-proof        rounds=1
+  check-the-business   rounds=1
+  wrap-it-up           rounds=1
+  git-it-done          rounds=1
+  break-it-down        rounds=1
+  make-me-clone        rounds=1
+  lazy-mode            rounds=2
+skills without a grilling round: ['lets-find-out']
+
+## Coverage v2 (per question, tagged by skill name in the question text; supersedes the table above)
+  framework            questions= 5  with recorded answer= 5
+  lets-find-out        questions= 4  with recorded answer= 4
+  figure-it-out        questions= 8  with recorded answer= 8
+  make-a-plan          questions= 4  with recorded answer= 4
+  get-it-done          questions= 4  with recorded answer= 4
+  design-the-api       questions= 4  with recorded answer= 4
+  design-the-data      questions= 5  with recorded answer= 5
+  define-the-quality   questions= 4  with recorded answer= 4
+  secure-the-design    questions= 4  with recorded answer= 4
+  diagram-this         questions= 3  with recorded answer= 3
+  diagram-what-if      questions= 4  with recorded answer= 4
+  screen-play          questions= 4  with recorded answer= 4
+  qa-what-if           questions= 4  with recorded answer= 4
+  wait-what-changed    questions= 4  with recorded answer= 4
+  show-me-proof        questions= 6  with recorded answer= 6
+  check-the-business   questions= 4  with recorded answer= 4
+  wrap-it-up           questions= 3  with recorded answer= 3
+  git-it-done          questions= 3  with recorded answer= 3
+  break-it-down        questions= 4  with recorded answer= 4
+  make-me-clone        questions= 4  with recorded answer= 4
+  lazy-mode            questions= 8  with recorded answer= 8
+skills with 0 questions: none

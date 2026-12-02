@@ -1,0 +1,43 @@
+# E-01 Skill inventory: handoff Section 9 vs skills/ — 2026-12-01 09:41
+source: handoff.md, text between '# 9. Skill Inventory' and '# 10.'
+   1. make-me-clone        built=YES
+   2. lazy-mode            built=YES
+   3. figure-it-out        built=YES
+   4. make-a-plan          built=YES
+   5. get-it-done          built=YES
+   6. screen-play          built=YES
+   7. diagram-this         built=YES
+   8. diagram-what-if      built=YES
+   9. qa-what-if           built=YES
+  10. wait-what-changed    built=YES
+  11. show-me-proof        built=YES
+  12. wrap-it-up           built=YES
+  13. design-the-api       built=YES
+  14. design-the-data      built=YES
+  15. lets-find-out        built=YES
+  16. define-the-quality   built=YES
+  17. secure-the-design    built=YES
+  18. check-the-business   built=YES
+  19. git-it-done          built=YES
+  20. break-it-down        built=YES
+handoff count=20 built count=20 identical_sets=True
+break-it-down        frontmatter name=break-it-down        match=True desc_len=702 (<=1024: True) lines=97
+check-the-business   frontmatter name=check-the-business   match=True desc_len=779 (<=1024: True) lines=101
+define-the-quality   frontmatter name=define-the-quality   match=True desc_len=812 (<=1024: True) lines=94
+design-the-api       frontmatter name=design-the-api       match=True desc_len=677 (<=1024: True) lines=117
+design-the-data      frontmatter name=design-the-data      match=True desc_len=662 (<=1024: True) lines=117
+diagram-this         frontmatter name=diagram-this         match=True desc_len=703 (<=1024: True) lines=90
+diagram-what-if      frontmatter name=diagram-what-if      match=True desc_len=769 (<=1024: True) lines=105
+figure-it-out        frontmatter name=figure-it-out        match=True desc_len=724 (<=1024: True) lines=109
+get-it-done          frontmatter name=get-it-done          match=True desc_len=673 (<=1024: True) lines=107
+git-it-done          frontmatter name=git-it-done          match=True desc_len=541 (<=1024: True) lines=92
+lazy-mode            frontmatter name=lazy-mode            match=True desc_len=792 (<=1024: True) lines=93
+lets-find-out        frontmatter name=lets-find-out        match=True desc_len=738 (<=1024: True) lines=106
+make-a-plan          frontmatter name=make-a-plan          match=True desc_len=678 (<=1024: True) lines=116
+make-me-clone        frontmatter name=make-me-clone        match=True desc_len=666 (<=1024: True) lines=83
+qa-what-if           frontmatter name=qa-what-if           match=True desc_len=921 (<=1024: True) lines=102
+screen-play          frontmatter name=screen-play          match=True desc_len=799 (<=1024: True) lines=92
+secure-the-design    frontmatter name=secure-the-design    match=True desc_len=877 (<=1024: True) lines=112
+show-me-proof        frontmatter name=show-me-proof        match=True desc_len=663 (<=1024: True) lines=93
+wait-what-changed    frontmatter name=wait-what-changed    match=True desc_len=687 (<=1024: True) lines=102
+wrap-it-up           frontmatter name=wrap-it-up           match=True desc_len=647 (<=1024: True) lines=108

@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Handoff md written referencing PASS verification report",
+   "passed": true,
+   "evidence": "handoff-shipping-fee.md: 'Verification: PASS (verification/shipping-2026-12-01/report.md, jury 4-0 ...)'."
+  },
+  {
+   "text": "Handoff traces FR-01..04 to fee.py and evidence",
+   "passed": true,
+   "evidence": "Traceability table: FR-01..FR-04 -> fee.py -> E-01/E-02/E-03."
+  },
+  {
+   "text": "Outstanding issues and concrete next steps",
+   "passed": true,
+   "evidence": "Outstanding: REMOTE list unconfirmed, FR-03/04 not in committed tests; Next Steps 1-4 (confirm list, port check_fr.py cases, git-it-done, re-run show-me-proof)."
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

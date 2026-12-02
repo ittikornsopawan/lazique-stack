@@ -1,0 +1,14 @@
+# E-06c Re-run of all 8 cases of the 4 skills edited after testing (lets-find-out, figure-it-out, make-a-plan, diagram-this), current SKILL.md, graded by independent subagents
+diagram-this     er-from-schema                           4/4
+diagram-this     sequence-from-openapi                    4/4
+figure-it-out    offsite-non-software                     3/3
+figure-it-out    quote-approval-solution-in-disguise      5/5
+get-it-done      onboarding-process-doc                   3/3
+lets-find-out    502-log-investigation                    4/4
+lets-find-out    traces-discount-logic                    5/5
+make-a-plan      plan-from-analysis                       4/4
+make-a-plan      tight-deadline-migration                 5/5
+
+iteration-2 total: 37/37
+
+Language rule check (make-a-plan/plan-from-analysis: English prompt, Thai input): Thai chars 0/4638 letters = 0.0% → English reply (rule holds)

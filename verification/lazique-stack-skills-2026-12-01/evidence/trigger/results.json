@@ -1,0 +1,434 @@
+[
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:lets-find-out to investigate how our order cancellation currently works in the repo.",
+  "expect": "lets-find-out",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:lets-find-out",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:figure-it-out to analyze the requirements for a leave-request approval system for 80 staff.",
+  "expect": "figure-it-out",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:figure-it-out",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:make-a-plan to plan the rollout of a new CRM to 3 sales teams by end of Q1.",
+  "expect": "make-a-plan",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:make-a-plan",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:get-it-done to write the operating procedure for handling customer refund requests.",
+  "expect": "get-it-done",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:get-it-done",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:design-the-api to design the REST API for a parcel tracking service.",
+  "expect": "design-the-api",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:design-the-api",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:design-the-data to design the database schema for a gym membership system.",
+  "expect": "design-the-data",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:design-the-data",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:define-the-quality to define NFRs for an internal HR leave portal with 500 users.",
+  "expect": "define-the-quality",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:define-the-quality",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:secure-the-design to threat-model our password reset flow that sends a link by email.",
+  "expect": "secure-the-design",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:secure-the-design",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:diagram-this to draw a flowchart of our expense approval process.",
+  "expect": "diagram-this",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:diagram-this",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:diagram-what-if to review this flowchart for missing paths: start -> submit -> approve -> end.",
+  "expect": "diagram-what-if",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:diagram-what-if",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:screen-play to make a clickable prototype of a restaurant reservation app.",
+  "expect": "screen-play",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:screen-play",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:qa-what-if to find edge cases in this rule: free shipping for orders over 1000 THB.",
+  "expect": "qa-what-if",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:qa-what-if",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:wait-what-changed to compare v1 and v2 of our refund policy and tell me the impact.",
+  "expect": "wait-what-changed",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:wait-what-changed",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:show-me-proof to verify that the shipping fee module meets its acceptance criteria.",
+  "expect": "show-me-proof",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:show-me-proof",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:check-the-business to prepare UAT scenarios for the new invoicing feature.",
+  "expect": "check-the-business",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:check-the-business",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:wrap-it-up to write the final handoff for the onboarding project.",
+  "expect": "wrap-it-up",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:wrap-it-up",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:git-it-done to prepare a branch and PR for the shipping fee fix.",
+  "expect": "git-it-done",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:git-it-done",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:break-it-down to turn our CRM rollout plan into Jira epics and stories.",
+  "expect": "break-it-down",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:break-it-down",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:make-me-clone to remember how I like my status updates written.",
+  "expect": "make-me-clone",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:make-me-clone",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "explicit",
+  "query": "Use lazique-stack:lazy-mode to take care of a customer feedback portal end to end: requirements, design, prototype, verification.",
+  "expect": "lazy-mode",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:lazy-mode",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "ระบบเก่าคำนวณค่าคอมมิชชั่นเซลล์ยังไงไม่มีใครรู้แล้ว คนเขียนลาออกไป ช่วยไล่ดูใน repo ให้หน่อยว่า logic จริง ๆ ทำอะไรอยู่ก่อนเราจะแก้",
+  "expect": "lets-find-out",
+  "first_tool": "Bash",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "our support team keeps complaining tickets get lost between shifts and the boss wants 'a better ticketing tool'. before we buy anything, help me pin down what problem we're actually solving and what the requirements are",
+  "expect": "figure-it-out",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:figure-it-out",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "เรามีงาน 6 อย่างต้องทำก่อนเปิดสาขาใหม่ภายในสิ้นเดือน มีคนแค่ 3 คน ช่วยจัดลำดับว่าอะไรต้องทำก่อนหลัง อะไรตัดได้ และแบ่งเป็นเฟสให้หน่อย",
+  "expect": "make-a-plan",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "we agreed on the requirements for the vendor onboarding process last week. now please actually write the process document with steps, roles and acceptance criteria",
+  "expect": "get-it-done",
+  "first_tool": "Bash",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "mobile team needs endpoints to list a user's loyalty points history, redeem a reward, and get reward catalog. what should the contract look like? we use openapi",
+  "expect": "design-the-api",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:design-the-api",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "ต้องเก็บข้อมูลคอร์สเรียน ผู้สอน นักเรียน การลงทะเบียน และคะแนนสอบ ควรออกแบบตารางยังไงดี ใช้ postgres",
+  "expect": "design-the-data",
+  "first_tool": "Skill",
+  "skill": "database-design:postgresql",
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "the new booking site has to be 'fast and always up' according to management. can you turn that into actual measurable targets we can hold the vendor to?",
+  "expect": "define-the-quality",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:define-the-quality",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "we're adding a feature where clinic staff can export patient lists to excel and email them. what could go wrong security and privacy-wise and what controls do we need?",
+  "expect": "secure-the-design",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "ช่วยทำ sequence diagram ของ flow login ด้วย LINE แล้วระบบเราออก JWT ให้ client เอาไปแปะใน design doc แบบแก้ได้ใน drawio",
+  "expect": "diagram-this",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:diagram-this",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "I drew this ERD for the review tomorrow (customers 1--1 orders, orders 1--* items, items *--1 products, no payments table). does it look right? anything missing or wrong?",
+  "expect": "diagram-what-if",
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "I want stakeholders to click through the new admin flow before we build it: order list with search and status filter, order detail, cancel with confirmation, plus loading and empty states",
+  "expect": "screen-play",
+  "first_tool": "Artifact",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "here's our coupon rule: 10% off orders over 2000 THB, max discount 500, one coupon per customer per month, not combinable with member price. what could break? give me test scenarios",
+  "expect": "qa-what-if",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:qa-what-if",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "legal sent version 3 of the data retention policy. v2 is in the wiki. what actually changed and what does it break for our systems that delete user data after 2 years?",
+  "expect": "wait-what-changed",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:wait-what-changed",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "dev says the export feature is done. before I sign it off I want actual evidence it meets the 4 acceptance criteria, not just 'it works on my machine'",
+  "expect": "show-me-proof",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:show-me-proof",
+  "note": "",
+  "pass": true
+ },
+ {
+  "set": "natural",
+  "query": "ฟีเจอร์ออกใบกำกับภาษีอิเล็กทรอนิกส์ทำเสร็จแล้ว ต้องให้ฝ่ายบัญชีทดสอบและเซ็นรับก่อนขึ้นจริง ช่วยเตรียม scenario และฟอร์มให้เขากรอกผลหน่อย",
+  "expect": "check-the-business",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:qa-what-if",
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "the payroll integration project is finished and verified. the ops team takes over monday and wasn't involved — write up everything they need so they never have to ask us",
+  "expect": "wrap-it-up",
+  "first_tool": "Bash",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "the fix in billing/ passed verification. commit only those changes on a new branch, push and open the PR — don't touch my local config edits",
+  "expect": "git-it-done",
+  "first_tool": "Bash",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "we have the plan for the warehouse app (4 phases). need it as epics, stories with acceptance criteria and story points so we can import into jira",
+  "expect": "break-it-down",
+  "first_tool": "Bash",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "you keep writing me long paragraphs. I always want bullet points, max 5, english for team stuff, thai for me. please remember this style for the future",
+  "expect": "make-me-clone",
+  "first_tool": "Write",
+  "skill": null,
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "natural",
+  "query": "ช่วยดูแลเรื่องระบบจองห้องประชุมให้ครบทั้ง flow เลย ตั้งแต่เก็บ requirement ออกแบบ API กับ database ทำ prototype ไปจนถึงตรวจสอบและส่งมอบ ไม่ต้องให้ผมคุมทีละขั้น",
+  "expect": "lazy-mode",
+  "first_tool": "Skill",
+  "skill": "lazique-stack:get-it-done",
+  "note": "",
+  "pass": false
+ },
+ {
+  "set": "negative",
+  "query": "what's the capital of australia?",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "rename the variable `cnt` to `count` in this snippet: for cnt in range(3): print(cnt)",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "translate 'thank you for your patience' into thai",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "explain the difference between git merge and git rebase in two sentences",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "write a haiku about rain in bangkok",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "convert 72 fahrenheit to celsius",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "what does HTTP status 418 mean?",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ },
+ {
+  "set": "negative",
+  "query": "summarize this sentence in 5 words: the meeting was moved to thursday because the client was sick",
+  "expect": null,
+  "first_tool": null,
+  "skill": null,
+  "note": "answered without tools",
+  "pass": true
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "expectations": [
+  {
+   "text": "The review reports that the procedures table from schema.sql is missing from the diagram",
+   "passed": true,
+   "evidence": "D-02 Blocker: 'node procedures (ไม่มี) ... schema มีตาราง procedures ... diagram ไม่มีตารางนี้'"
+  },
+  {
+   "text": "The review reports that patients to appointments is drawn as one-to-one but the schema implies one-to-many",
+   "passed": true,
+   "evidence": "D-01 Blocker: 'วาดเป็น 1:1 (end: one) แต่ ... = 1:N'"
+  },
+  {
+   "text": "The review reports the overlap between branches and dentist_branches (e.g. from running render.py --check-only)",
+   "passed": true,
+   "evidence": "D-03 Blocker: boxes overlap 72px; 'Checks run: render.py --check-only (พบ 1 error: nodes dentist_branches กับ branches overlap)'"
+  },
+  {
+   "text": "The verdict is Fail, findings have Blocker/Major/Minor severities, the report is in Thai, and the diagram file was not modified",
+   "passed": true,
+   "evidence": "'Verdict: Fail'; Blocker x3, Minor x2; Thai text; diff of clinic-er.diagram.json vs fixture identical"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ }
+}

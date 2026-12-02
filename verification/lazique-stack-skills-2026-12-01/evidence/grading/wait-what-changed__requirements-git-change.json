@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "Compares tag v1 vs current using git; FR-02 modified, FR-04 removed, FR-06 added, FR-01/03/05/NFR-01 unchanged",
+   "passed": true,
+   "evidence": "Header 'git diff v1 HEAD'; C-01 Modified FR-02, C-02 Removed FR-04, C-03 Added FR-06; Unchanged lists FR-01, FR-03, FR-05, NFR-01."
+  },
+  {
+   "text": "Explains impact on built Code.gs (rule change, reminder obsolete, PDF email work)",
+   "passed": true,
+   "evidence": "Affects column/actions: change auto-approve to discount<5 && value<200000; remove reminder/deputy trigger; add PDF+mail. Caveat: Code.gs not in repo, impact assumed (stated)."
+  },
+  {
+   "text": "Links changes to commit message reason (finance review) and is in Thai",
+   "passed": true,
+   "evidence": "'C-01..03 <- commit 0d93d52 \"Tighten auto-approval after finance review...\"'; report body in Thai."
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ }
+}

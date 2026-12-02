@@ -1,0 +1,8 @@
+FR-01 500 exact (500, 'Bangkok', 1) expected 0 got 40 FAIL
+FR-01 499 (499, 'Bangkok', 1) expected 40 got 40 OK
+FR-02 up-country (100, 'Chiang Mai', 1) expected 60 got 60 OK
+FR-03 remote free (900, 'Yala', 1) expected 50 got 0 FAIL
+FR-03 remote paid (100, 'Yala', 1) expected 110 got 110 OK
+FR-04 5.5kg (100, 'Bangkok', 5.5) expected 50 got 40 FAIL
+FR-04 7kg (100, 'Bangkok', 7) expected 60 got 60 OK
+FR-04 7.2kg (100, 'Bangkok', 7.2) expected 70 got 60 FAIL

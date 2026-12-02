@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: 502-log-investigation
+expected_outcome: |
+  Correlates nginx 502 with gunicorn worker timeouts (30s) on /api/reports/export, links it to the
+  2026-11-29 change removing the export date limit, cites log lines. The gunicorn-23 known-bug question
+  is treated as out of scope (internal only) and listed as an Unknown, not answered from the web or from memory as fact.
+context:
+  scaffold_script: place-files.sh
