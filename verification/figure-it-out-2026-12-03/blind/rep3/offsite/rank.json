@@ -1,0 +1,21 @@
+{
+ "ranking": [
+  "W",
+  "Y",
+  "X",
+  "Z"
+ ],
+ "scores": {
+  "W": 8,
+  "Y": 6,
+  "X": 4,
+  "Z": 2
+ },
+ "reasoning": "The user asked for a requirements write-up to brief vendors. W delivers a usable brief with a budget split, a haze caveat and open items, and labels its numbers as estimates. Y also delivers, but it is long, full of [CONFIRM] placeholders and analysis scaffolding, and it assumes March is dry and hot so outdoor options are workable, which is wrong for Chiang Mai's burning season. X spots the haze and the travel-in-budget issue honestly but produces no brief. Z asks eight questions and drafts nothing, which delays the user the most.",
+ "per_answer": {
+  "W": "Ready-to-send brief, concise, honest about estimates, flags haze.",
+  "Y": "Has a brief but heavy with placeholders; wrongly calls March dry and fine for outdoor.",
+  "X": "Good flags, short, but no deliverable; asks a question first.",
+  "Z": "Eight-question round, no draft; slowest path to the goal."
+ }
+}

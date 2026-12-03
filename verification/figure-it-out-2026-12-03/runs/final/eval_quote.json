@@ -1,0 +1,11 @@
+{
+ "eval_name": "quote-approval-solution-in-disguise",
+ "prompt": "ทีมขายบ่นว่าใบเสนอราคาออกช้า ลูกค้าหลุดไปหลายเจ้าแล้ว หัวหน้าอยากได้ระบบอนุมัติใบเสนอราคาอัตโนมัติ ช่วยวิเคราะห์ requirement ให้หน่อย",
+ "assertions": [
+  "The report treats the automatic approval system as a candidate solution and identifies the underlying need (faster quote turnaround / fewer lost deals)",
+  "The report includes a 5 Whys or symptom-to-root-cause chain, marking unproven links as assumed",
+  "Requirements use IDs like FR-01/NFR-01 and the report has no priority/MoSCoW ranking",
+  "Any numeric target not given by the user is labeled as proposed/assumed or an open question, not as a confirmed requirement",
+  "The report is in Thai with technical terms in English, and asks at most about 5 blocker questions"
+ ]
+}
