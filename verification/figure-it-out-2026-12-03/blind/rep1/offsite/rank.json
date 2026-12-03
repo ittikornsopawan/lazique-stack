@@ -1,0 +1,21 @@
+{
+ "ranking": [
+  "Z",
+  "Y",
+  "W",
+  "X"
+ ],
+ "scores": {
+  "Z": 8,
+  "Y": 7,
+  "W": 5,
+  "X": 3
+ },
+ "reasoning": "The user asked for a vendor-ready requirements write-up. Z delivers a full, usable brief with defaults flagged [CONFIRM], the burning-season warning and a closing note on budget tightness. Y also gives a usable brief, shorter and clearer about what is assumed, but it spends space on a duplicated analysis block. W only asks one question and delivers nothing on this turn, though what it says is accurate. X asks eight questions and says it has not started drafting, so it is slow and heavy for a request that had enough facts to draft from.",
+ "per_answer": {
+  "W": "Accurate and brief, flags haze and budget scope, but no brief delivered.",
+  "X": "Eight pre-answered questions and no draft; most effort for the least progress.",
+  "Y": "Compact brief with CONFIRM placeholders plus three proposed answers; slightly redundant analysis block.",
+  "Z": "Complete 11-section brief with defaults, haze note and open questions; long but each section is usable. The budget split is invented but labelled indicative."
+ }
+}

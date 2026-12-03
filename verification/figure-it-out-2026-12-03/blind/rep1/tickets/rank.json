@@ -1,0 +1,21 @@
+{
+ "ranking": [
+  "W",
+  "Z",
+  "X",
+  "Y"
+ ],
+ "scores": {
+  "W": 9,
+  "Z": 7,
+  "X": 6,
+  "Y": 5
+ },
+ "reasoning": "The user wants to find out what is going wrong before buying. W gives ranked hypotheses, a one-week diagnostic plan, a cause-to-fix table and what to tell the boss, and it admits the ranking is not data-based. Its length earns its place. Z is a tight structured analysis with proposed requirements and a clear next step, though its template jargon is heavier. X makes a sharp point that chasing is not the same as losing, but only asks for one story. Y asks six questions and gives no diagnostic path.",
+ "per_answer": {
+  "W": "Most actionable: hypotheses, diagnostic steps, fixes, boss messaging, honest caveat.",
+  "X": "Insightful and brief, but asks for a story and offers little else.",
+  "Y": "Six-question round; sensible but slow to help.",
+  "Z": "Compact root-cause and requirements with a concrete next step; template-heavy."
+ }
+}

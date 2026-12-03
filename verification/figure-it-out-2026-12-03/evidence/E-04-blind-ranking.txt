@@ -1,0 +1,15 @@
+# E-04 Blind 4-way ranking, 3 independent judges × 3 cases (final = merged figure-it-out)
+rep1 quote    final(8) > noskill(7) > brainstorm(4) > grill(4)
+rep1 offsite  noskill(8) > final(7) > brainstorm(5) > grill(3)
+rep1 tickets  noskill(9) > final(7) > brainstorm(6) > grill(5)
+rep2 quote    noskill(8) > final(6) > grill(5) > brainstorm(3)
+rep2 offsite  noskill(9) > final(6) > brainstorm(4) > grill(3)
+rep2 tickets  noskill(9) > final(7) > brainstorm(5) > grill(4)
+rep3 quote    noskill(8) > final(7) > brainstorm(5) > grill(4)
+rep3 offsite  noskill(8) > final(6) > brainstorm(4) > grill(2)
+rep3 tickets  noskill(9) > final(7) > brainstorm(6) > grill(4)
+
+Total score /90: {'final': 61, 'noskill': 75, 'brainstorm': 42, 'grill': 34}
+Rank-1 count /9: {'final': 1, 'noskill': 8}
+Mean rank: {'final': 1.89, 'noskill': 1.11, 'brainstorm': 3.11, 'grill': 3.89}
+final beats (cases out of 9): {'noskill': 1, 'grill': 9, 'brainstorm': 9}

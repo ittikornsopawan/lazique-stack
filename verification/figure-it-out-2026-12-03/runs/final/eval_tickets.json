@@ -1,0 +1,11 @@
+{
+ "eval_name": "support-tickets-root-cause",
+ "prompt": "our support team keeps complaining that tickets get lost between the day and night shifts — customers chase us twice a week on average. the boss wants to buy \"a better ticketing tool\". before we buy anything, help me figure out what's actually going wrong and what we really need",
+ "assertions": [
+  "The analysis treats buying a new ticketing tool as a candidate solution, not the problem, and identifies the shift-handover failure as the thing to understand",
+  "The analysis includes a 5 Whys or symptom-to-root-cause chain about the shift handover, with unproven links marked as assumed",
+  "Requirements carry IDs like FR-01 and NFR-01, and there is no priority or MoSCoW ranking",
+  "Success criteria are observable, and any number the user did not give (beyond 'twice a week') is marked as proposed or assumed",
+  "The response is in English and asks at most about 5 outcome-changing questions, each with a proposed answer"
+ ]
+}

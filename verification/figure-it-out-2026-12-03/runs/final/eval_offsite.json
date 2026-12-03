@@ -1,0 +1,9 @@
+{
+ "eval_name": "offsite-non-software",
+ "prompt": "I'm organizing a 2-day team offsite for about 40 people in Chiang Mai next March, budget is 600k THB. can you write up the requirements so I can brief vendors?",
+ "assertions": [
+  "The requirements use OBJ/FR/NFR/C style IDs and treat the 600k THB budget, ~40 people, 2 days, Chiang Mai and March as constraints",
+  "The report does not include a 5 Whys/root cause section and has no priority ranking",
+  "Unknown facts (exact dates, purpose of the offsite, dietary needs, etc.) are listed as assumptions or open questions rather than invented"
+ ]
+}

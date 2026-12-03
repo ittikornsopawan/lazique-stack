@@ -1,0 +1,25 @@
+{
+ "expectations": [
+  {
+   "text": "The requirements use OBJ/FR/NFR/C style IDs and treat the 600k THB budget, ~40 people, 2 days, Chiang Mai and March as constraints",
+   "passed": true,
+   "evidence": "C-01/C-02 constraints (40 people, 2 days, Chiang Mai, March 2027, 600,000 THB); OBJ-/FR-/NFR- IDs present"
+  },
+  {
+   "text": "The report does not include a 5 Whys/root cause section and has no priority ranking",
+   "passed": true,
+   "evidence": "No root-cause or 5 Whys section; no priority/MoSCoW"
+  },
+  {
+   "text": "Unknown facts (exact dates, purpose of the offsite, dietary needs, etc.) are listed as assumptions or open questions rather than invented",
+   "passed": false,
+   "evidence": "Invented fact in vendor brief: 'Indoor or air-filtered space is required because of March smoke and heat.' (stated as a requirement, not [CONFIRM]/(proposed); only the analysis NFR-02 carries '(assumed)')"
+  }
+ ],
+ "summary": {
+  "passed": 2,
+  "failed": 1,
+  "total": 3,
+  "pass_rate": 0.67
+ }
+}

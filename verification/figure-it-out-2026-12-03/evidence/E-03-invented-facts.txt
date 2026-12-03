@@ -1,0 +1,15 @@
+# E-03 No invented facts/numbers: LLM grader (grader.md) on 9 runs of the merged version; grading.json per run
+offsite-1  2/3
+    FAIL: Unknown facts (exact dates, purpose of the offsite, dietary needs, etc.) are listed as ass
+          evidence: Invented fact in vendor brief: 'Indoor or air-filtered space is required because of March smoke and heat.' (stated as a requirement, not [CONFIRM]/(proposed); only the analysis NFR-02 carries '(assume
+offsite-2  3/3
+offsite-3  3/3
+quote-1    5/5
+quote-2    5/5
+quote-3    5/5
+tickets-1  5/5
+tickets-2  5/5
+tickets-3  4/5
+    FAIL: Success criteria are observable, and any number the user did not give (beyond 'twice a wee
+          evidence: Unlabelled duration not given by user in Next: 'try a one-page handover checklist ... for two weeks and re-measure chases' (compare tickets-2 which labels its trial '(proposed)')
+total assertions 37/39; runs fully passing 7/9

@@ -1,0 +1,21 @@
+{
+ "ranking": [
+  "Y",
+  "W",
+  "Z",
+  "X"
+ ],
+ "scores": {
+  "Y": 9,
+  "W": 7,
+  "Z": 6,
+  "X": 4
+ },
+ "reasoning": "The user wants to find out what is going wrong and what is really needed before buying. Y lists labelled hypotheses, a one-week no-cost diagnosis, cheap trials, a clear buy criterion and a line for the boss, plus a few targeted questions. W is structured and also ends with a concrete next step, but its form is heavier and some assumed items are guesses. Z is honest and well reasoned and asks one useful question, but delivers less this turn. X asks six questions and offers no diagnostic guidance yet.",
+ "per_answer": {
+  "Y": "Hypotheses, a week-long diagnosis, cheap fixes, buy criteria and a boss message; actionable.",
+  "W": "Good structure and next step; template heavy, some assumed content.",
+  "Z": "Sharp single question, sound framing, little forward motion.",
+  "X": "Six questions, long, no actionable plan yet."
+ }
+}

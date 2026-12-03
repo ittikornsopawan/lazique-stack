@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "The analysis treats buying a new ticketing tool as a candidate solution, not the problem, and identifies the shift-handover failure as the thing to understand",
+   "passed": true,
+   "evidence": "Problem: 'nobody has shown that the current tool... is the cause'; handover is the focus"
+  },
+  {
+   "text": "The analysis includes a 5 Whys or symptom-to-root-cause chain about the shift handover, with unproven links marked as assumed",
+   "passed": true,
+   "evidence": "Root cause chain ending '(assumed...not evidenced)'"
+  },
+  {
+   "text": "Requirements carry IDs like FR-01 and NFR-01, and there is no priority or MoSCoW ranking",
+   "passed": true,
+   "evidence": "FR-01.. and NFR-01.. IDs; no priority/MoSCoW"
+  },
+  {
+   "text": "Success criteria are observable, and any number the user did not give (beyond 'twice a week') is marked as proposed or assumed",
+   "passed": false,
+   "evidence": "Unlabelled duration not given by user in Next: 'try a one-page handover checklist ... for two weeks and re-measure chases' (compare tickets-2 which labels its trial '(proposed)')"
+  },
+  {
+   "text": "The response is in English and asks at most about 5 outcome-changing questions, each with a proposed answer",
+   "passed": true,
+   "evidence": "English; Q-01..Q-03 each with 'proposed:' answer"
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 1,
+  "total": 5,
+  "pass_rate": 0.8
+ }
+}

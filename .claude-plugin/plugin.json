@@ -1,6 +1,6 @@
 {
   "name": "lazique-stack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LaziqueStack — general-purpose AI Skill Framework. 20 skills usable standalone (lazique-stack:<skill>) or orchestrated via lazique-stack:lazy-mode. Less effort. More clever.",
   "author": { "name": "LaziqueStack" },
   "keywords": ["skills", "workflow", "orchestration", "playbook"]

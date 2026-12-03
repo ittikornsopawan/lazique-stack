@@ -1,0 +1,21 @@
+{
+ "ranking": [
+  "Z",
+  "X",
+  "Y",
+  "W"
+ ],
+ "scores": {
+  "Z": 8,
+  "X": 7,
+  "Y": 4,
+  "W": 4
+ },
+ "reasoning": "Both the problem and the proposed fix need testing before requirements make sense. Z challenges the premise (the bottleneck is unproven), then gives draft requirements with placeholders, success criteria and a cheap first step: time 10 recent quotes. X is deeper and includes cheaper alternatives and a bottleneck table, but is far too long. Y is honest and short but offers only one question and no requirement content, and it mentions the open repo, which is irrelevant to the user. W is a five-question round with no analysis.",
+ "per_answer": {
+  "W": "Sound premise check but five questions and no requirements to show.",
+  "X": "Thorough and correct, with a conditional draft and cheaper alternatives; very long.",
+  "Y": "Right diagnosis in few words but little progress, and an odd reference to a repo.",
+  "Z": "Compact analysis with draft requirements and a clear first test; best value."
+ }
+}

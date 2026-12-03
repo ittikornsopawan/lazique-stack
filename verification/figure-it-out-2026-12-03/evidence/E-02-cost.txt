@@ -1,0 +1,24 @@
+# E-02 Cost: total tokens (final context) and wall time per run — from subagent completion notices
+final/     n= 9  tokens avg 65,798  time avg 19.7s
+noskill/   n= 8  tokens avg 57,825  time avg 22.2s
+control/   n= 2  tokens avg 65,596  time avg 26.3s
+  control/quote         66,328   29.4s
+  control/tickets       64,863   23.3s
+  final/offsite-1       66,196   22.7s
+  final/offsite-2       66,228   23.6s
+  final/offsite-3       65,972   18.9s
+  final/quote-1         66,092   21.2s
+  final/quote-2         65,974   20.3s
+  final/quote-3         66,026   20.1s
+  final/tickets-1       65,284   16.9s
+  final/tickets-2       65,164   16.3s
+  final/tickets-3       65,244   17.1s
+  noskill/offsite-1     55,616   23.5s
+  noskill/offsite-2     54,874   18.8s
+  noskill/offsite-3     64,082   16.8s
+  noskill/quote-1       57,857   36.2s
+  noskill/quote-2       66,099   29.2s
+  noskill/tickets-1     55,095   20.3s
+  noskill/tickets-2     54,602   17.6s
+  noskill/tickets-3     54,376   15.4s
+Note: noskill runs vary: most answer in one turn (~54-58k); some use an extra tool turn (quote-2 66.1k, offsite-3 64.1k).

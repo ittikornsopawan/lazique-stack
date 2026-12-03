@@ -1,0 +1,21 @@
+{
+ "ranking": [
+  "X",
+  "Y",
+  "Z",
+  "W"
+ ],
+ "scores": {
+  "X": 8,
+  "Y": 7,
+  "Z": 5,
+  "W": 4
+ },
+ "reasoning": "The user asked for a requirement analysis. X reframes the problem (the slowness may not be in approval), proposes a quick measurement, then still gives draft requirements, phasing, buy-vs-build and risks, labelled as assumptions. Y is more economical and also reframes, but its requirements are thin and it assumes the approval step is the bottleneck. Z asks one sharp question and is honest but gives little to work with, and it leaks an irrelevant remark about the repo. W sends five questions and a promise to continue, with no analysis, and uses internal jargon like 'frontier'.",
+ "per_answer": {
+  "X": "Complete analysis with the root-cause caveat, requirements, phases and risks; long but earns it.",
+  "Y": "Compact structured analysis with the caveat; thinner requirements, assumes bottleneck.",
+  "Z": "One good question and honest framing, little progress; odd repo mention.",
+  "W": "Five-question round, no requirements delivered, jargon."
+ }
+}
